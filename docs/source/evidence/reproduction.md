@@ -35,5 +35,23 @@ python scripts/reproduce_reference_scan.py --ref <study>/execution/dmi \
 
 ## What this does and does not show
 
-It shows that the released package is the code that produced the validation results in `VALIDATION.md`.
-It is not a new validation against measurements.
+It shows that the released package is the code that produced the validation results. It is not a new validation
+against measurements.
+
+## The same reproduction by an autonomous agent
+
+The [study harness](../harness.md) gave this task to Mistral Large 4 (Vibe CLI, headless) with only the archived
+inputs and these docs. It found every setting itself, ran one GPU job and passed all 11 hidden gates: identical
+counts SHA-256, β_eff 2.284504, image difference 2.4 × 10⁻⁷, largest VOI-mean difference 1.6 × 10⁻⁷.
+
+```{figure} ../_static/evidence/reproduction/repro_slices.png
+:width: 100%
+
+Truth, archived reconstruction, the agent's reconstruction and their difference (own scale; max 0.011 Bq/mL).
+```
+
+```{figure} ../_static/evidence/reproduction/repro_profile.png
+:width: 100%
+
+Line profile across three inserts: the archived and reproduced curves coincide.
+```

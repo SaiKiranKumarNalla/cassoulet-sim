@@ -11,6 +11,8 @@ user inputs.
 
 from .prior import axial_weights, penalty_gradient
 
+BETA_SCALE = 1.5e-4  # CASSOULET beta scale: beta_eff = beta * BETA_SCALE * mean(S[beta_mask])
+
 
 def bsrem(
     system,
@@ -25,11 +27,16 @@ def bsrem(
     beta_mask=None,
     gamma=2.0,
     eps=1e-5,
+    beta_scale="cassoulet",
     callback=None,
 ):
     """Reconstruct ``scan`` (ScanData) on ``system``. Returns (image, info).
 
-    beta : penalty strength applied to the RDP gradient (no rescaling is applied)
+    beta : penalty strength, on the scale chosen by ``beta_scale``
+    beta_scale : "cassoulet" (default) multiplies beta by 1.5e-4 x the mean sensitivity inside ``beta_mask``,
+        so one beta behaves similarly across count levels and grids; this is the scale of the published
+        validation values (DMI 5R: beta 40, OMNI Legend 32: beta 17.5). It is an internal empirical scale and
+        not equivalent to any vendor parameter. "effective" applies beta to the RDP gradient unchanged.
     psf_fwhm_mm : reconstruction PSF FWHM (x, y, z) in mm (Gaussian, image space)
     beta_mask : boolean image; voxels where the axial weight is normalised (default: sensitivity support)
     callback(phase, pass_number, x) : optional, receives the live iterate
@@ -65,6 +72,14 @@ def bsrem(
     else:
         q, q_factor = None, None
 
+    beta_mask_ = support if beta_mask is None else xp.asarray(beta_mask, dtype=bool)
+    if beta_scale == "cassoulet":
+        beta_eff = float(beta) * BETA_SCALE * float(S[beta_mask_].mean())
+    elif beta_scale == "effective":
+        beta_eff = float(beta)
+    else:
+        raise ValueError("beta_scale must be 'cassoulet' or 'effective'")
+
     def advance(x, b, step):
         for k in range(NS):
             hx = H(x)
@@ -89,11 +104,13 @@ def bsrem(
         if callback:
             callback("warmup", k + 1, x)
     for it in range(1, passes + 1):
-        x = advance(x, float(beta), step0 / (1.0 + 0.02 * (it - 1)) ** 0.7)
+        x = advance(x, beta_eff, step0 / (1.0 + 0.02 * (it - 1)) ** 0.7)
         if callback:
             callback("penalized", it, x)
     info = dict(
         beta=float(beta),
+        beta_scale=beta_scale,
+        beta_effective=beta_eff,
         psf_fwhm_mm=list(psf_fwhm_mm),
         subsets=NS,
         warmup_passes=warmup_passes,
@@ -101,6 +118,7 @@ def bsrem(
         step0=step0,
         axial_prior=axial_prior,
         axial_q_factor=q_factor,
-        mean_sensitivity=float(S[support].mean()),
+        mean_sensitivity_support=float(S[support].mean()),
+        mean_sensitivity_beta_mask=float(S[beta_mask_].mean()),  # beta_eff = beta * 1.5e-4 * this (cassoulet scale)
     )
     return x, info

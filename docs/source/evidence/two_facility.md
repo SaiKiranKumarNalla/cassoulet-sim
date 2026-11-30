@@ -1,0 +1,61 @@
+# Two-facility validation: 36-insert porous phantom
+
+Nalla SKK et al., *Cassoulet Sim 3D against measured images of a 3D-printed porous phantom at two facilities*
+(EJNMMI Physics, submitted November 2026). Measured data: Nalla et al., medRxiv 2025.05.30.25328639.
+
+**Design.** A 3D-printed phantom with four layers of nine 40 mm inserts: solid fractions 50, 60 and 70 %, pore
+spacings 5, 7 and 10 mm and central targets of 0, 10, 15 and 20 mm (27 target-bearing designs, 9 controls). It was
+imaged at IUCT Oncopole, Toulouse and Rambam Health Care Campus, Haifa, each on a GE Discovery MI 5-ring (5R,
+25 cm, TOF) and an Omni Legend 32 (6R, 32 cm, non-TOF), five sequential frames per session: 20 measured volumes.
+Simulations used count totals from the measured DICOM headers.
+
+```{figure} ../_static/evidence/two_facility/Fig1_framework.png
+:width: 100%
+
+Study design, and simulated versus measured RCmean for all designs at both facilities.
+```
+
+```{figure} ../_static/evidence/two_facility/Fig3_cross_sections_5R.png
+:width: 100%
+
+Layer-centre planes, 5R: analytical activity map, simulation and both facilities, water-normalised.
+```
+
+## Agreement (central-plane VOIs, 27 designs per facility)
+
+| | 5R (TOF) | 6R (non-TOF) |
+|---|---|---|
+| Mean absolute relative error, RCmean / RCmax / TBRmean / TBRmax | 3.9 / 4.1 / 6.7 / 8.3 % | 4.4 / 5.1 / 5.9 / 7.4 % |
+| RCmean bias, Facility 1 / Facility 2 | −2.5 / −2.4 % | −2.9 / −2.2 % |
+| RCmean 95 % limits of agreement | −12.0 to +7.0 % / −12.5 to +7.8 % | −13.7 to +7.9 % / −12.4 to +8.1 % |
+| Spearman ρ, RCmean (95 % CI) | 0.98 (0.92–0.99) | 0.93 (0.83–0.97) |
+| Equivalent by TOST at ±10 % | 188 / 288 | 189 / 288 |
+
+At ±15 % and ±20 %, 473 (82 %) and 521 (90 %) of 576 comparisons were equivalent. The frame-to-frame variability
+of the measurements themselves was 2.2–4.3 %.
+
+```{figure} ../_static/evidence/two_facility/2d_bland_altman.png
+:width: 100%
+
+Symmetric percentage difference, simulation minus each facility, RCmean and TBRmean.
+```
+
+```{figure} ../_static/evidence/two_facility/2d_tost.png
+:width: 100%
+
+Simulation/measurement ratio with 90 % CI per design and facility; filled markers equivalent at ±10 %.
+```
+
+```{figure} ../_static/evidence/two_facility/3d_texture_agreement.png
+:width: 100%
+
+Porous-background texture: level, spatial COV, noise grain and structure index.
+```
+
+## Limitations
+
+- Simulated recovery is slightly lower than measured, and simulated noise in uniform water is lower and
+  finer-grained than in either measurement.
+- Non-equivalence clusters in 10 mm targets with 7 or 10 mm pores.
+- Five sequential frames are not independent preparations; the same simulated reference is used for all sessions.
+- Endpoints are ratios and do not test absolute activity calibration.

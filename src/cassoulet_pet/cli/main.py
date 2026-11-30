@@ -1,7 +1,7 @@
 """Command line: ``cassoulet-pet info`` and ``cassoulet-pet simulate``.
 
 Example:
-  cassoulet-pet simulate --phantom iec --scanner dmi_5r --mode 3d --recon bsrem --beta 0.5 --device torch
+  cassoulet-pet simulate --phantom iec --scanner dmi_5r --mode 3d --recon bsrem --beta 20 --device torch
 """
 
 import argparse
@@ -113,7 +113,7 @@ def main(argv=None):
         "--iterations", type=int, default=10, help="OSEM iterations or BSREM penalised passes"
     )
     s.add_argument("--subsets", type=int, default=10)
-    s.add_argument("--beta", type=float, default=0.5)
+    s.add_argument("--beta", type=float, default=20.0, help="BSREM beta, CASSOULET scale (validation: DMI 40, OMNI 17.5)")
     s.add_argument("--psf", type=float, default=4.5, help="reconstruction PSF FWHM (mm)")
     s.add_argument("--device", default="auto")
     s.add_argument("--matrix", type=int, default=128)

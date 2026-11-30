@@ -79,7 +79,8 @@ def main():
     x, info = cp3.bsrem(
         system,
         scan,
-        beta=run["beta_eff"],
+        beta=run["beta"],
+        beta_scale="cassoulet",
         psf_fwhm_mm=psf,
         subsets=plan["subsets"],
         warmup_passes=plan["warmup_passes"],
@@ -120,6 +121,7 @@ def main():
         seconds_simulation=t_sim,
         seconds_total=t_all,
         recon_info=info,
+        reference_beta_effective=run["beta_eff"],
     )
     report["reproduced"] = bool(
         report["counts_identical"] and report["voi_mean_max_relative_difference"] < 1e-3

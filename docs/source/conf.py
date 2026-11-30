@@ -1,0 +1,13 @@
+project = "CASSOULET PET"
+author = "Sai Kiran Kumar Nalla"
+copyright = "2026, Sai Kiran Kumar Nalla"
+release = "0.1.0"
+extensions = ["myst_nb", "sphinx.ext.autodoc", "sphinx.ext.napoleon", "sphinx.ext.mathjax", "sphinx.ext.viewcode"]
+myst_enable_extensions = ["dollarmath", "amsmath", "colon_fence"]
+nb_execution_mode = "off"  # tutorials are committed with their GPU outputs
+html_theme = "furo"
+html_logo = "_static/assets/cassoulet-logo.png"
+html_static_path = ["_static"]
+html_title = "CASSOULET PET"
+autodoc_mock_imports = ["cupy", "torch", "parallelproj", "cupyx"]
+exclude_patterns = ["_build"]

@@ -7,12 +7,13 @@ trades noise for recovery. Use --counts to change the noise level.
 import numpy as np
 
 import cassoulet_pet as cp3
+from cassoulet_pet.plotting import plot_lines, show_slices
 from _common import grid, parser, save_json
 
 ap = parser(__doc__, "out_noise")
 ap.add_argument("--realisations", type=int, default=5)
 ap.add_argument("--counts", default="2e7,1e8", help="prompt budgets (noise levels)")
-ap.add_argument("--betas", default="0.1,0.5,2.0")
+ap.add_argument("--betas", default="5,20,80", help="BSREM betas (CASSOULET scale)")
 args = ap.parse_args()
 shape, vox, n_lors = grid(args)
 act, mu, origin, spheres = cp3.iec_like(shape, vox)
@@ -36,4 +37,19 @@ for prompts in [float(c) for c in args.counts.split(",")]:
                 np.abs(mean[body] * scale - act[body]).mean() / act[body].mean() * 100
             ),
         )
+for prompts in [float(c) for c in args.counts.split(",")]:
+    keys = [k for k in results if k.startswith(f"{prompts:.0e}_")]
+    betas = [float(k.split("beta")[1]) for k in keys]
+    plot_lines(
+        betas,
+        {
+            "Ensemble noise (%)": [results[k]["ensemble_noise_pct"] for k in keys],
+            "Mean |bias| (%)": [results[k]["mean_abs_bias_pct"] for k in keys],
+        },
+        f"{args.out}/beta_{prompts:.0e}.png",
+        "BSREM beta",
+        "%",
+        logx=True,
+        title=f"{prompts:.0e} prompts, {args.realisations} realisations",
+    )
 save_json(args.out, "results.json", results)

@@ -10,6 +10,9 @@ def grid_affine(origin_mm, voxel_mm):
 
 
 def save_nifti(path, image, origin_mm, voxel_mm):
+    from pathlib import Path
+
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     import nibabel as nib
 
     aff = grid_affine(origin_mm, voxel_mm)

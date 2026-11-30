@@ -6,3 +6,7 @@ repro_*/
 *.nii.gz
 !examples/data/*.nii.gz
 .DS_Store
+
+# harness outputs (never commit)
+harness/**/runs/
+_build/

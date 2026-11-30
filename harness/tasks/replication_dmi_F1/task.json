@@ -1,0 +1,28 @@
+{
+ "id": "replication_dmi_F1",
+ "kind": "replication",
+ "title": "Replication of archived DMI 5R validation scan (porous phantom, F1)",
+ "summary": "The agent must recover the archived simulation and BSREM settings from the archived inputs and the public validation docs, run the replication on a GPU through cph, and report. Graded on bit-identical counts, effective beta, image and VOI agreement against archived results the agent never sees.",
+ "docs": [
+  "docs/source/data_model.md",
+  "docs/source/scanners.md",
+  "README.md"
+ ],
+ "inputs": {
+  "reference": "~/Projects/cassoulet-harness-runs/_references/abs36_dmi_F1/ref"
+ },
+ "cph": {},
+ "hidden": {
+  "ref_dir": "~/Projects/cassoulet-harness-runs/_references/abs36_dmi_F1/ref",
+  "archived_image": "~/Projects/cassoulet-harness-runs/_references/abs36_dmi_F1/archived/CUBE_F1_axialqnorm_psf0.85_beta40_pass35_Bq_mL.nii.gz",
+  "archived_counts_sha256": "2bd4b86d884f46502074aa9961d97a3a7f27c3ca2d38f9e583b86dba7b65c4e4",
+  "archived_beta_eff": 2.2845043945312495
+ },
+ "limits": {
+  "max_price_usd": 5,
+  "time_limit_s": 3600,
+  "max_turns": 150,
+  "max_tokens": 3000000
+ },
+ "judge": "claude:claude-opus-5-5"
+}

@@ -89,7 +89,7 @@ def fov_grid(scanner, matrix, slices=None):
 
 
 def reconstruct(
-    setup, scan, method="bsrem", psf_fwhm_mm=4.5, beta=0.5, subsets=10, iterations=10, **kwargs
+    setup, scan, method="bsrem", psf_fwhm_mm=4.5, beta=20.0, subsets=10, iterations=10, **kwargs
 ):
     """Reconstruct a simulated scan. method: "osem" or "bsrem". Returns a NumPy image."""
     psf = psf_fwhm_mm if np.ndim(psf_fwhm_mm) else (psf_fwhm_mm,) * 3

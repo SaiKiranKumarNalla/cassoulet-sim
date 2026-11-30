@@ -6,6 +6,7 @@ Finer voxels resolve small spheres better but are noisier and slower (time and m
 import time
 
 import cassoulet_pet as cp3
+from cassoulet_pet.plotting import plot_lines, show_slices
 from _common import parser, save_json
 
 ap = parser(__doc__, "out_matrix")
@@ -26,13 +27,15 @@ sim = cp3.build_system(
 )
 scan = cp3.simulate_scan(sim.system, act, mu, mu, cp3.CountBudget(1.5e8, 3e7, 0.3), seed=1)
 
-results = {}
+results, imgs = {}, {}
 for m in matrices:
     shape, vox = (m, m, fine_shape[2]), (700 / m, 700 / m, fine_vox[2])
     rec = cp3.recon_grid(sim, shape, vox)
     t = time.time()
-    img = cp3.reconstruct(rec, scan, method="bsrem", beta=0.5)
+    img = cp3.reconstruct(rec, scan, method="bsrem", beta=20.0)
     cp3.save_nifti(f"{args.out}/bsrem_{m}.nii.gz", img, rec.origin_mm, vox)
+    c0 = [int(n * 0.3) for n in shape[:2]]  # crop to the phantom for display
+    imgs[f"{m} x {m} ({vox[0]:.2f} mm)"] = img[c0[0] : shape[0] - c0[0], c0[1] : shape[1] - c0[1]]
     # sphere centres in this grid's index space
     to_idx = [
         lambda c, i=i: (origin[i] + c[i] * fine_vox[i] - rec.origin_mm[i]) / vox[i]
@@ -51,4 +54,9 @@ for m in matrices:
             for d, c in spheres
         },
     )
+show_slices(
+    imgs,
+    f"{args.out}/matrix_size.png",
+    title="One simulation, reconstructed at several matrix sizes",
+)
 save_json(args.out, "results.json", results)

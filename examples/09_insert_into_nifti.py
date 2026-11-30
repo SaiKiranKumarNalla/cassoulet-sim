@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 import cassoulet_pet as cp3
+from cassoulet_pet.plotting import plot_lines, show_slices
 from _common import parser, save_json
 
 ap = parser(__doc__, "out_insert")
@@ -62,9 +63,15 @@ else:
 n_lors = 300_000 if args.fast else 3_000_000
 setup = cp3.build_system(args.scanner, act.shape, vox, origin, n_lors=n_lors, device=args.device)
 img, scan = cp3.simulate_and_reconstruct(
-    setup, act, mu, cp3.CountBudget(1.5e8, 3e7, 0.3), method="bsrem", beta=0.5
+    setup, act, mu, cp3.CountBudget(1.5e8, 3e7, 0.3), method="bsrem", beta=20.0
 )
 out = Path(args.out)
 cp3.save_nifti(out / "activity_with_lesion.nii.gz", act, origin, vox)
 cp3.save_nifti(out / "bsrem.nii.gz", img, origin, vox)
+show_slices(
+    {"Activity with lesion": act, "Simulated BSREM": img},
+    out / "insertion.png",
+    z=int(round(centre[2])),
+    title="Lesion inserted into an existing activity map",
+)
 save_json(out, "results.json", dict(centre=centre, local_background=bg, lesion=lesion.stats))
