@@ -1,0 +1,17 @@
+{
+ "label": 4,
+ "input_edge_fwhm_mm": 7.17,
+ "input_contrast": 5.555,
+ "variants": {
+  "B": {
+   "edge_fwhm_mm": 6.55,
+   "contrast": 5.689,
+   "extra_blur_fwhm_mm": 0.0
+  },
+  "full": {
+   "edge_fwhm_mm": 8.59,
+   "contrast": 5.52,
+   "extra_blur_fwhm_mm": 4.72
+  }
+ }
+}

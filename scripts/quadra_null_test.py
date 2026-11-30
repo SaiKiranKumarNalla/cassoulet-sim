@@ -125,6 +125,7 @@ def main():
                              device=a.device, lor_seed=1)
         scan = sm.simulate(cp.Object(bq_ml, mu), budget, seed=1)
         img = cp.OSEM(sm, psf_fwhm_mm=psf, subsets=vendor["subsets"])(scan, iterations=vendor["iterations"])
+        img = np.nan_to_num(img)  # 0/0 where a voxel has no sensitivity (outside the body without resolution model)
         if post:
             img = gaussian_filter(img, [post * FWHM2SIG / v for v in voxel])
         img_suv = img * (a.weight_kg * 1e3) / (a.injected_mbq * 1e6)

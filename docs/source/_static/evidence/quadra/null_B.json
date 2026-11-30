@@ -1,0 +1,127 @@
+{
+ "assumptions": {
+  "scan_min": 10.0,
+  "attenuation_factor": 0.3,
+  "scatter_fraction": 0.35,
+  "randoms_fraction": 0.1,
+  "sensitivity_cps_per_kbq": 83.4,
+  "activity_in_fov_kbq": 59320,
+  "prompts": 1474928048
+ },
+ "voxel_mm": [
+  1.649999976158142,
+  1.649999976158142,
+  2.0
+ ],
+ "shape": [
+  440,
+  440,
+  531
+ ],
+ "variants": {
+  "B": {
+   "seconds": 305,
+   "body_total_ratio": NaN,
+   "liver_cov_input": 0.1424,
+   "liver_cov_sim": 0.2233,
+   "extra_blur_fwhm_mm": 0.0,
+   "organs": {
+    "1": {
+     "input": 1.91,
+     "sim": 1.808,
+     "ratio": 0.946
+    },
+    "2": {
+     "input": 1.781,
+     "sim": 1.801,
+     "ratio": 1.011
+    },
+    "3": {
+     "input": 22.279,
+     "sim": 22.277,
+     "ratio": 1.0
+    },
+    "4": {
+     "input": 5.832,
+     "sim": NaN,
+     "ratio": NaN
+    },
+    "5": {
+     "input": 1.006,
+     "sim": 1.006,
+     "ratio": 1.001
+    },
+    "6": {
+     "input": 2.548,
+     "sim": 2.543,
+     "ratio": 0.998
+    },
+    "7": {
+     "input": 2.984,
+     "sim": 2.972,
+     "ratio": 0.996
+    },
+    "8": {
+     "input": 2.378,
+     "sim": 2.379,
+     "ratio": 1.0
+    },
+    "9": {
+     "input": 0.731,
+     "sim": 0.74,
+     "ratio": 1.012
+    },
+    "10": {
+     "input": 0.794,
+     "sim": 0.796,
+     "ratio": 1.003
+    },
+    "11": {
+     "input": 0.392,
+     "sim": 0.401,
+     "ratio": 1.022
+    },
+    "12": {
+     "input": 0.448,
+     "sim": 0.455,
+     "ratio": 1.015
+    },
+    "13": {
+     "input": 0.45,
+     "sim": 0.456,
+     "ratio": 1.015
+    },
+    "14": {
+     "input": 1.66,
+     "sim": 1.66,
+     "ratio": 1.0
+    },
+    "15": {
+     "input": 2.041,
+     "sim": 2.038,
+     "ratio": 0.998
+    },
+    "16": {
+     "input": 1.673,
+     "sim": 1.678,
+     "ratio": 1.003
+    },
+    "17": {
+     "input": 1.558,
+     "sim": 1.517,
+     "ratio": 0.974
+    },
+    "18": {
+     "input": 1.619,
+     "sim": 1.58,
+     "ratio": 0.976
+    },
+    "19": {
+     "input": 0.593,
+     "sim": 0.67,
+     "ratio": 1.129
+    }
+   }
+  }
+ }
+}
