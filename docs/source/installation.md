@@ -19,3 +19,15 @@ python -m pytest tests
 `get_backend("auto")` picks CuPy on a CUDA GPU, then PyTorch CUDA, then CPU. The CuPy backend is the one that
 reproduces the archived validation scans bit for bit; PyTorch gives statistically equivalent results (different
 random-number generator).
+
+## CPU only / GitHub Codespaces
+
+`conda env create -f environment-cpu.yml` installs the NumPy backend only; no GPU is needed. A CPU run of a 2D
+study or a small grid takes minutes.
+
+The repository contains a `.devcontainer`, so in VS Code on GitHub: **Code → Codespaces → Create** builds the CPU
+environment automatically. Then, from the repository root:
+
+```bash
+python examples/12_quickstart_2d_cpu.py
+```

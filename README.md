@@ -58,6 +58,9 @@ conda activate cassoulet-pet
 pip install -e .
 ```
 
+No GPU? Use `environment-cpu.yml`, or open the repository in GitHub Codespaces (**Code → Codespaces → Create**; the `.devcontainer` builds the CPU environment) and run `python examples/12_quickstart_2d_cpu.py`.
+Command line instead of Python: [Command line](docs/source/cli.md) — `cassoulet-pet info`, `simulate`, `scan`, `reconstruct`.
+
 **2. Run the quickstart**
 
 ```bash

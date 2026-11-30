@@ -18,3 +18,4 @@ analysis against the truth, with the numbers printed. Scripts are in `examples/`
 | 09 | [`09_ct_simulation.py`](../../../examples/09_ct_simulation.py) | CT simulation for the attenuation map (`[ct]` extra) | synthetic |
 | 10 | [`10_matrix_size.py`](../../../examples/10_matrix_size.py) | reconstruct at 128, 256, 384 | synthetic |
 | 11 | [`11_insert_into_nifti.py`](../../../examples/11_insert_into_nifti.py) | insert a lesion into your own NIfTI image | synthetic |
+| 12 | [`12_quickstart_2d_cpu.py`](../../../examples/12_quickstart_2d_cpu.py) | CPU starting point (no GPU, e.g. GitHub Codespaces): 2D quickstart in minutes | synthetic |

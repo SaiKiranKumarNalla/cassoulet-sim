@@ -20,6 +20,7 @@ relative to the known activity.
 :maxdepth: 1
 :caption: Getting started
 installation
+cli
 customize
 data_model
 scanners
