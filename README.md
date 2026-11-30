@@ -28,6 +28,8 @@ scans at two hospitals, fast enough (minutes on one GPU) to run hundreds of scen
 
 <p align="center"><img src="docs/source/_static/assets/where_cassoulet_sits.png" width="95%" alt="CASSOULET among PET simulators and workflow coverage"></p>
 
+<p align="center"><img src="docs/source/_static/assets/harness_loops.svg" width="95%" alt="Study harness: four nested loops and agent tiers"></p>
+
 ## Evidence
 
 | Study | Result |

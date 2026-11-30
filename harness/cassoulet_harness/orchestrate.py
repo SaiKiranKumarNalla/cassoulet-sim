@@ -143,6 +143,9 @@ def main():
     a = ap.parse_args()
     task_dir = Path(a.task_dir).resolve()
     task = json.loads((task_dir / "task.json").read_text())
+    allowed = task.get("allowed_agents")  # e.g. ["claude:claude-opus-5-5", "astra", "carbon"] for CAD tasks
+    if allowed and not any(a.agent == x or a.agent.startswith(x + ":") or a.agent.endswith(":" + x) or x in a.agent for x in allowed):
+        raise SystemExit(f"agent {a.agent} is not allowed for task {task['id']} (tier {task.get('tier')}); allowed: {allowed}")
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     tag = a.agent.replace(":", "_").replace("/", "-")
     root = Path(a.out) / f"{task['id']}__{tag}__{stamp}"

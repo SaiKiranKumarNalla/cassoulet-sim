@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d62728"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="38" text-anchor="middle" font-size="26" font-weight="700" fill="#111">CASSOULET study harness: four nested loops</text>
+  <text x="600" y="64" text-anchor="middle" font-size="14" fill="#555">The harness owns the task, tools, limits and verdict. The agent is swappable. No human inside any loop.</text>
+
+  <!-- L3 benchmark -->
+  <rect x="20" y="85" width="820" height="560" rx="18" fill="#f6f7f9" stroke="#9aa4ad" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="40" y="113" font-size="16" font-weight="700" fill="#333">Loop 3 · Benchmark: same task, every agent → leaderboard</text>
+  <text x="40" y="133" font-size="12.5" fill="#555">Success = all agents reach the same counts SHA-256 and β_eff. Cost, tokens and time recorded per agent.</text>
+
+  <!-- L2 judge -->
+  <rect x="45" y="148" width="770" height="470" rx="16" fill="#eef1f4" stroke="#7d8790" stroke-width="2"/>
+  <text x="65" y="174" font-size="16" font-weight="700" fill="#333">Loop 2 · Judge: LLM scores the report (traceability, provenance, physics, limits, clarity)</text>
+  <text x="65" y="193" font-size="12.5" fill="#555">Judge fixed: Claude Opus 5.5 or Gemini Neon. Never told which agent wrote the report.</text>
+
+  <!-- L1 gates -->
+  <rect x="70" y="208" width="720" height="385" rx="14" fill="#fdecec" stroke="#d62728" stroke-width="2"/>
+  <text x="90" y="234" font-size="16" font-weight="700" fill="#b01c1c">Loop 1 · Gates: hidden truth checks raw GPU outputs → retry (≤ 2 attempts)</text>
+  <text x="90" y="253" font-size="12.5" fill="#7a1a1a">Failed gates return by ID and name only (e.g. “R2 counts not bit-identical”). Hidden values never leak.</text>
+
+  <!-- L0 tool loop -->
+  <rect x="95" y="268" width="670" height="235" rx="12" fill="#ffffff" stroke="#333" stroke-width="2"/>
+  <text x="115" y="293" font-size="16" font-weight="700" fill="#111">Loop 0 · Tool loop: agent ↔ cph ↔ GPU (≤ 4 GPU submits)</text>
+
+  <rect x="120" y="315" width="170" height="80" rx="8" fill="#111"/>
+  <text x="205" y="347" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Agent</text>
+  <text x="205" y="368" text-anchor="middle" font-size="11.5" fill="#ddd">reads brief + docs,</text>
+  <text x="205" y="383" text-anchor="middle" font-size="11.5" fill="#ddd">writes spec, report</text>
+
+  <rect x="345" y="315" width="170" height="80" rx="8" fill="#f2f2f2" stroke="#888"/>
+  <text x="430" y="347" text-anchor="middle" font-size="15" font-weight="700">cph</text>
+  <text x="430" y="368" text-anchor="middle" font-size="11.5" fill="#444">check · submit · wait</text>
+  <text x="430" y="383" text-anchor="middle" font-size="11.5" fill="#444">metrics (only tool)</text>
+
+  <rect x="570" y="315" width="170" height="80" rx="8" fill="#f2f2f2" stroke="#888"/>
+  <text x="655" y="347" text-anchor="middle" font-size="15" font-weight="700">GPU worker</text>
+  <text x="655" y="368" text-anchor="middle" font-size="11.5" fill="#444">CASSOULET simulate</text>
+  <text x="655" y="383" text-anchor="middle" font-size="11.5" fill="#444">+ reconstruct</text>
+
+  <path d="M290 345 H343" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M515 345 H568" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M655 395 V430 H205 V397" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="430" y="448" text-anchor="middle" font-size="12" fill="#444">images, QC, metrics back to the agent</text>
+  <text x="430" y="485" text-anchor="middle" font-size="12.5" fill="#111">Output: REPORT.md + RESULT.json</text>
+
+  <!-- retry arrow L1 -->
+  <path d="M430 503 V545 H160 V505" fill="none" stroke="#d62728" stroke-width="2.5" marker-end="url(#r)"/>
+  <text x="300" y="566" text-anchor="middle" font-size="12.5" fill="#b01c1c">gates failed → feedback → same agent session</text>
+
+  <!-- Right panel: task tiers -->
+  <text x="870" y="113" font-size="17" font-weight="700" fill="#111">Which agent may take which task</text>
+  <text x="870" y="133" font-size="12.5" fill="#555">Set per task in task.json (allowed_agents).</text>
+
+  <rect x="860" y="148" width="320" height="140" rx="12" fill="#f2f7f2" stroke="#5a8a5a" stroke-width="2"/>
+  <text x="878" y="174" font-size="15" font-weight="700" fill="#2f5d2f">Tier 1 · Fixed replication</text>
+  <text x="878" y="193" font-size="12" fill="#333">settings exist; reproduce exactly</text>
+  <g font-size="11.5" font-weight="700">
+    <rect x="878" y="207" width="96" height="24" rx="12" fill="#fa520f"/><text x="926" y="223" text-anchor="middle" fill="#fff">Mistral</text>
+    <rect x="980" y="207" width="96" height="24" rx="12" fill="#4d6bfe"/><text x="1028" y="223" text-anchor="middle" fill="#fff">DeepSeek</text>
+    <rect x="1082" y="207" width="86" height="24" rx="12" fill="#d97757"/><text x="1125" y="223" text-anchor="middle" fill="#fff">Sonnet</text>
+    <rect x="878" y="239" width="96" height="24" rx="12" fill="#76b900"/><text x="926" y="255" text-anchor="middle" fill="#fff">Nemotron</text>
+    <rect x="980" y="239" width="96" height="24" rx="12" fill="#555"/><text x="1028" y="255" text-anchor="middle" fill="#fff">Flint 40B</text>
+    <rect x="1082" y="239" width="86" height="24" rx="12" fill="#222"/><text x="1125" y="255" text-anchor="middle" fill="#fff">Local</text>
+  </g>
+  <text x="878" y="280" font-size="11.5" fill="#2f5d2f">3 of 3 agents passed so far, identical SHA</text>
+
+  <rect x="860" y="302" width="320" height="120" rx="12" fill="#fff7e6" stroke="#c98a12" stroke-width="2"/>
+  <text x="878" y="328" font-size="15" font-weight="700" fill="#8a5a00">Tier 2 · Study design</text>
+  <text x="878" y="347" font-size="12" fill="#333">phantom from a brief, β choice, patient maps</text>
+  <g font-size="11.5" font-weight="700">
+    <rect x="878" y="361" width="96" height="24" rx="12" fill="#d97757"/><text x="926" y="377" text-anchor="middle" fill="#fff">Sonnet</text>
+    <rect x="980" y="361" width="96" height="24" rx="12" fill="#fa520f"/><text x="1028" y="377" text-anchor="middle" fill="#fff">Mistral L</text>
+    <rect x="1082" y="361" width="86" height="24" rx="12" fill="#b9471f"/><text x="1125" y="377" text-anchor="middle" fill="#fff">Opus</text>
+  </g>
+  <text x="878" y="410" font-size="11.5" fill="#8a5a00">not yet benchmarked</text>
+
+  <rect x="860" y="436" width="320" height="157" rx="12" fill="#fdecec" stroke="#d62728" stroke-width="2.5"/>
+  <text x="878" y="462" font-size="15" font-weight="700" fill="#b01c1c">Tier 3 · CAD modelling</text>
+  <text x="878" y="481" font-size="12" fill="#333">3D-printable phantom geometry, meshes,</text>
+  <text x="878" y="497" font-size="12" fill="#333">inserts with tolerances</text>
+  <g font-size="12" font-weight="700">
+    <rect x="878" y="512" width="90" height="26" rx="13" fill="#b9471f"/><text x="923" y="529" text-anchor="middle" fill="#fff">Opus</text>
+    <rect x="976" y="512" width="90" height="26" rx="13" fill="#1f3a93"/><text x="1021" y="529" text-anchor="middle" fill="#fff">Astra</text>
+    <rect x="1074" y="512" width="94" height="26" rx="13" fill="#333"/><text x="1121" y="529" text-anchor="middle" fill="#fff">Carbon</text>
+  </g>
+  <text x="878" y="563" font-size="11.5" font-weight="700" fill="#b01c1c">Restricted: the harness refuses other agents</text>
+  <text x="878" y="580" font-size="11.5" fill="#7a1a1a">not yet benchmarked</text>
+
+  <!-- bottom: record -->
+  <rect x="20" y="660" width="1160" height="82" rx="12" fill="#111"/>
+  <text x="40" y="688" font-size="15" font-weight="700" fill="#fff">Everything is recorded</text>
+  <text x="40" y="710" font-size="12.5" fill="#ddd">every prompt · agent journal and tool trace · every cph call and output · tokens, cost, time · GPU logs · specs, images, metrics</text>
+  <text x="40" y="729" font-size="12.5" fill="#ddd">SHA-256 of every sandbox file before and after · git commit and tool versions · gates per attempt · judge prompt and verdict · HARNESS_REPORT</text>
+</svg>

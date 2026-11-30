@@ -24,5 +24,6 @@
   "max_turns": 150,
   "max_tokens": 3000000
  },
- "judge": "claude:claude-opus-5-5"
+ "judge": "claude:claude-opus-5-5",
+ "tier": 1
 }
