@@ -4,9 +4,21 @@
   "postCreateCommand": "conda env create -q -f environment-cpu.yml && conda run -n cassoulet-pet-cpu pip install -q pytest matplotlib",
   "customizations": {
     "vscode": {
-      "settings": { "python.defaultInterpreterPath": "/opt/conda/envs/cassoulet-pet-cpu/bin/python" },
-      "extensions": ["ms-python.python"]
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/conda/envs/cassoulet-pet-cpu/bin/python"
+      },
+      "extensions": [
+        "ms-python.python"
+      ]
     }
   },
-  "hostRequirements": { "cpus": 4, "memory": "8gb" }
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    }
+  }
 }
