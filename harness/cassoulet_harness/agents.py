@@ -17,8 +17,35 @@ def _env(sb):
     return dict(os.environ, PATH=f"{Path(sb)/'bin'}:{os.environ['PATH']}")
 
 
+HARNESS_DIR = Path(__file__).resolve().parents[1]
+
+
+def _isolate(cmd, sb):
+    """macOS: run the agent under sandbox-exec so it cannot READ other runs, hidden references or task files.
+
+    Everything else (its own install, network, the sandbox) stays allowed. Children (cph, shells) inherit it.
+    Disable with CPH_NO_FS_SANDBOX=1 (recorded in the run's command.json).
+    """
+    import sys
+
+    if sys.platform != "darwin" or os.environ.get("CPH_NO_FS_SANDBOX"):
+        return cmd
+    runs_root = Path(sb).resolve().parents[1]
+    own = Path(sb).resolve().parent
+    profile = (
+        "(version 1)(allow default)"
+        f'(deny file-read* file-write* (subpath "{runs_root}"))'
+        f'(allow file-read* file-write* (subpath "{own}"))'
+        f'(deny file-read* (subpath "{own / "judge"}"))'
+        f'(deny file-read* (literal "{own / "task.json"}") (literal "{own / "gates.json"}") (regex #"^{own}/provenance_"))'
+        f'(deny file-read* (subpath "{HARNESS_DIR / "tasks"}"))'
+    )
+    return ["sandbox-exec", "-p", profile, *cmd]
+
+
 def _run(cmd, sb, out, timeout, stdin_text=None):
     t0 = time.time()
+    cmd = _isolate(cmd, sb)
     (out / "command.json").write_text(json.dumps(cmd))
     with open(out / "agent_stdout.txt", "w") as so, open(out / "agent_stderr.log", "w") as se:
         try:

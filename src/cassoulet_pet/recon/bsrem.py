@@ -29,6 +29,7 @@ def bsrem(
     eps=1e-5,
     beta_scale="cassoulet",
     callback=None,
+    prior=None,
 ):
     """Reconstruct ``scan`` (ScanData) on ``system``. Returns (image, info).
 
@@ -40,6 +41,9 @@ def bsrem(
     psf_fwhm_mm : reconstruction PSF FWHM (x, y, z) in mm (Gaussian, image space)
     beta_mask : boolean image; voxels where the axial weight is normalised (default: sensitivity support)
     callback(phase, pass_number, x) : optional, receives the live iterate
+    prior : optional object with ``prepare(xp, S, support, beta_mask, voxel_mm) -> beta_eff`` and
+        ``gradient(x)``; replaces the built-in RDP (beta, gamma, eps, axial_prior, beta_scale are then ignored).
+        See cassoulet_pet.priors.
     """
     xp, nd = system.xp, system.bk.ndimage
     shape, vv, N, NS, NB = system.shape, system.voxel_mm, system.n_lors, subsets, system.nb
@@ -63,22 +67,29 @@ def bsrem(
     support = S > S.max() * 1e-5
     safe = xp.maximum(S, 1e-8)
 
-    if axial_prior:
-        q_central = axial_weights(xp, S)
-        mask = support if beta_mask is None else xp.asarray(beta_mask, dtype=bool)
-        n_mask = xp.sum(mask, axis=(0, 1), dtype="f8")
-        q_factor = float(n_mask.sum() / (q_central.astype("f8") * n_mask).sum())
-        q = (q_central * q_factor).astype(S.dtype)
+    if prior is not None:
+        beta_mask_ = support if beta_mask is None else xp.asarray(beta_mask, dtype=bool)
+        beta_eff = float(prior.prepare(xp, S, support, beta_mask_, vv))
+        grad = prior.gradient
+        q_factor = getattr(prior, "q_factor", None)
     else:
-        q, q_factor = None, None
+        if axial_prior:
+            q_central = axial_weights(xp, S)
+            mask = support if beta_mask is None else xp.asarray(beta_mask, dtype=bool)
+            n_mask = xp.sum(mask, axis=(0, 1), dtype="f8")
+            q_factor = float(n_mask.sum() / (q_central.astype("f8") * n_mask).sum())
+            q = (q_central * q_factor).astype(S.dtype)
+        else:
+            q, q_factor = None, None
 
-    beta_mask_ = support if beta_mask is None else xp.asarray(beta_mask, dtype=bool)
-    if beta_scale == "cassoulet":
-        beta_eff = float(beta) * BETA_SCALE * float(S[beta_mask_].mean())
-    elif beta_scale == "effective":
-        beta_eff = float(beta)
-    else:
-        raise ValueError("beta_scale must be 'cassoulet' or 'effective'")
+        beta_mask_ = support if beta_mask is None else xp.asarray(beta_mask, dtype=bool)
+        if beta_scale == "cassoulet":
+            beta_eff = float(beta) * BETA_SCALE * float(S[beta_mask_].mean())
+        elif beta_scale == "effective":
+            beta_eff = float(beta)
+        else:
+            raise ValueError("beta_scale must be 'cassoulet' or 'effective'")
+        grad = lambda x: penalty_gradient(xp, x, vv, q, gamma=gamma, eps=eps)[1]
 
     def advance(x, b, step):
         for k in range(NS):
@@ -90,7 +101,7 @@ def bsrem(
                 bp += system.back(y[sl] / pred * weights[sl, None], sl)
             bp = H(bp)
             pre = x / safe
-            g = penalty_gradient(xp, x, vv, q, gamma=gamma, eps=eps)[1] if b > 0 else 0
+            g = grad(x) if b > 0 else 0
             x += step * pre * (NS * (bp - bases[k]) - b * g)
             if not bool(xp.all(xp.isfinite(x))):
                 raise FloatingPointError("non-finite iterate")
@@ -108,7 +119,8 @@ def bsrem(
         if callback:
             callback("penalized", it, x)
     info = dict(
-        beta=float(beta),
+        prior=type(prior).__name__ if prior is not None else "RDP",
+        beta=float(beta) if prior is None else getattr(prior, "beta", None),
         beta_scale=beta_scale,
         beta_effective=beta_eff,
         psf_fwhm_mm=list(psf_fwhm_mm),

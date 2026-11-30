@@ -117,7 +117,7 @@ def scatter_and_randoms(system, activity, mu, sign=None, log=None):
     return sc, rd, res["audit"]
 
 
-def simulate_scan(system, activity, mu_data, mu_recon, budget, seed, log=None):
+def simulate_scan(system, activity, mu_data, mu_recon, budget, seed, log=None, scatter=True, randoms=True):
     """Simulate one static acquisition.
 
     Parameters
@@ -127,6 +127,8 @@ def simulate_scan(system, activity, mu_data, mu_recon, budget, seed, log=None):
     mu_recon : attenuation map (1/mm) used for attenuation correction and scatter estimation (e.g. from CT)
     budget : CountBudget with the prompts, delays and scatter fraction to impose
     seed : Poisson noise seed
+    scatter, randoms : set False to omit that component (its share of the budget is then dropped, and the
+        trues keep their budgeted count); defaults reproduce the validated simulation exactly
     """
     budget.check()
     xp = system.xp
@@ -148,6 +150,10 @@ def simulate_scan(system, activity, mu_data, mu_recon, budget, seed, log=None):
     sum_s = float(xp.sum(sc, dtype="f8"))
     sum_r = float(xp.sum(rd, dtype="f8"))
     c_t, c_s, c_r = true_cts / sum_t, scatter_cts / sum_s, delays / sum_r
+    if not scatter:
+        c_s = 0.0
+    if not randoms:
+        c_r = 0.0
     y_true *= c_t
     sc *= c_s
     bg = sc
@@ -163,6 +169,8 @@ def simulate_scan(system, activity, mu_data, mu_recon, budget, seed, log=None):
     qc = dict(
         seed=seed,
         tof_sign=sign,
+        scatter=scatter,
+        randoms=randoms,
         realized_prompts=float(xp.sum(y, dtype="f8")),
         expected_prompts=prompts,
         absolute_single_scatter_fraction=sum_s / (sum_s + audit["eps511"] ** 2 * sum_t),

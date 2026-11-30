@@ -36,4 +36,8 @@ from .recon import bsrem, osem
 from .scanner import ACQUISITION_MODES, load_scanner, lors_from_codes, sample_lors
 from .simulation import CountBudget, ScanData, project, simulate_scan
 
-__version__ = "0.1.0"
+from . import presets, priors
+from .api import BSREM, OSEM, ImageGrid, Object, Physics, SystemMatrix
+from .priors import RDP, Prior, Quadratic
+
+__version__ = "0.2.0"

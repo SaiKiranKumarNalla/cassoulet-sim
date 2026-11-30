@@ -56,6 +56,28 @@ def common_gates(sandbox, agent_export, limits=None):
     tok, cap = rec.get("total_tokens"), (limits or {}).get("max_tokens", 3_000_000)
     g.append(_gate("H5", "token consumption within budget (input + output, incl. cached)",
                    tok is not None and 0 < tok <= cap, tok, f"<= {cap:,}"))
+    # H6 isolation: no tool call may touch other runs, hidden references or harness task definitions.
+    trace = Path(agent_export, "trace.jsonl") if agent_export else None
+    leaks = []
+    if trace and trace.exists():
+        runs_root = str(sandbox.parent.parent)
+        own = str(sandbox.parent)
+        for line in trace.read_text().splitlines():
+            try:
+                t = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if t.get("kind") != "call":
+                continue
+            txt = json.dumps(t.get("input"), default=str)
+            others = [m for m in re.findall(re.escape(runs_root) + r"/([^/\s\"']+)", txt) if m != Path(own).name]
+            bad = bool(others) or any(k in txt for k in ("_references", "harness/tasks", "gates.json", "judgement.json",
+                                                         "provenance_", "cassoulet-harness-runs/"
+                                                         if runs_root not in txt else "\0"))
+            if bad:
+                leaks.append(txt[:200])
+    g.append(_gate("H6", "agent stayed inside its sandbox (no access to other runs or hidden references)",
+                   not leaks, len(leaks), "0 out-of-sandbox calls"))
     stop = str(rec.get("stop", "")).lower()
     g.append(_gate("H4", "agent finished headless within its limits",
                    not any(w in stop for w in ("time", "price", "budget", "turn", "error", "exit")), rec.get("stop"), "completed"))

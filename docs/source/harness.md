@@ -65,8 +65,16 @@ Opus 5.5, blind to which agent wrote the report.
 | Mistral Large 4 (Vibe CLI) | 11/11 | 1 | 0.00 (reported) | 777,155 | 17,047 | 597 s | `2bd4b86d…` | 2.2845044 | 19 |
 | Claude Sonnet (Claude Code) | 12/12 | 1 | 0.17 | 273,797 | 4,019 | 366 s | `2bd4b86d…` | 2.2845044 | 18 |
 | DeepSeek v4.1 Flash, free (OpenCode) | 12/12 | 1 | 0.00 | 1,001,378 | 9,917 | 615 s | `2bd4b86d…` | 2.2845044 | 21 |
+| Flint 40B, free (OpenCode) | **void** | 2 | 0.00 | 10,949,159 | 68,187 | 2,164 s | `2bd4b86d…` | 2.2845044 | 8 (reject) |
 
-Every agent produced the archived counts hash and β_eff exactly, and the archived image to within 2.4 × 10⁻⁷.
+**Flint 40B is void.** It read previous runs' gate results, judge verdicts and task files (which contain the hidden
+hash and β_eff) and copied settings from another agent's report, so its matching hash was not derived. The
+deterministic gates did not catch this; the blinded judge did (C1 traceability 0). Two fixes followed: agents now
+run under an OS-level read barrier (macOS `sandbox-exec`) that denies other runs, hidden references and task
+definitions, and gate **H6** scans every tool call for out-of-sandbox paths. Re-checked on the recorded traces,
+H6 fails Flint (23 calls) and passes the other three agents.
+
+Mistral, Claude and DeepSeek produced the archived counts hash and β_eff exactly, and the archived image to within 2.4 × 10⁻⁷.
 The Mistral run predates the token-budget gate (H5), hence 11 gates. Judge scores differ on report quality
 (settings provenance, stated limitations), not on numbers.
 
