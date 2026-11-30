@@ -24,7 +24,7 @@ far the result is from the truth. It is a **simulator with its own reconstructio
 reconstruction product and not a CAD tool.
 
 It sits between fast image-based simulators and slow Monte Carlo ones: physics detailed enough to match measured
-scans at two hospitals, fast enough (minutes on one GPU) to run hundreds of scenarios.
+scans at two hospitals, fast enough (minutes on one GPU) to run hundreds of scenarios. A **study harness** can run whole studies hands-off: an AI agent designs, runs and reports a study, and the harness checks the result against hidden ground truth.
 
 <p align="center"><img src="docs/source/_static/assets/where_cassoulet_sits.png" width="95%" alt="CASSOULET among PET simulators and workflow coverage"></p>
 
