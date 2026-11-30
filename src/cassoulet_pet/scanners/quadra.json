@@ -1,0 +1,104 @@
+{
+ "name": "quadra",
+ "description": "Siemens Biograph Vision Quadra (106 cm AFOV, TOF). Research geometry from published specifications (Prenosil et al. J Nucl Med 2022; Pommranz et al. EJNMMI Phys 2025); not a vendor system matrix. Provisional: not yet validated against measured Quadra images.",
+ "tof": true,
+ "geometry": {
+  "model": "quadra_polygon_segments_v1",
+  "crystal_rows": 320,
+  "crystals_per_row": 760,
+  "radius_mm": 410.0,
+  "axial_blocks": 4,
+  "rows_per_block": 80,
+  "axial_block_extent_mm": 263.0,
+  "axial_block_gap_mm": 3.2,
+  "detector_axial_extent_mm": 1061.6,
+  "nominal_afov_mm": 1060.0,
+  "axial_crystal_size_mm": 3.2,
+  "crystal_depth_mm": 20.0,
+  "doi_model": "interval_depth_quadrature_in_physics",
+  "transaxial_model": "polygon_modules",
+  "transaxial_fov_mm": 780.0,
+  "clinical_max_ring_difference": 85,
+  "provenance": {
+   "verified": "LSO 3.2x3.2x20 mm; 5x5 crystals per mini block; 38 detector blocks per ring; 32 detector rings; 82 cm detector ring diameter; 106 cm AFOV; 78 cm transaxial FOV; energy window 435-585 keV; coincidence window 4.7 ns (Prenosil 2022 Table 1). 4 axial segments x 80 crystals, 760 crystals per ring, segments separated by one crystal width, bore 82 cm face to face (Pommranz 2025).",
+   "derived": "Axial pitch 3.2875 mm from Vision 600 AFOV 26.3 cm / 80 rows; 4 x 263.0 + 3 x 3.2 = 1061.6 mm consistent with 106 cm. Transaxial: 38 flat modules of 4 mini blocks x 5 crystals = 760; face apothem 410 mm; module width 2*410*tan(pi/38).",
+   "assumed": "Crystal gap 0 within a mini block; mini-block gap fills the module width; uniform cell centres within a segment; block gaps inside a segment not modelled.",
+   "validation": "Research geometry, not calibrated. Pending comparison with measured Quadra images."
+  },
+  "transaxial": {
+   "modules": 38,
+   "blocks_per_module": 4,
+   "crystals_per_block": 5,
+   "crystal_width_mm": 3.2,
+   "crystal_gap_mm": 0.0,
+   "block_gap_mm": 0.986784302407191,
+   "face_apothem_mm": 410.0,
+   "module_width_mm": 67.94713720962876
+  }
+ },
+ "detector_response": {
+  "periods": 38,
+  "depth": 0.1,
+  "width_sigma_fraction_period": 0.08,
+  "phase_cycles": 0.0,
+  "enabled": false
+ },
+ "physics": {
+  "version": "physics_v2_quadra_provisional_2026-11-30",
+  "crystal_depth_mm": 20.0,
+  "crystal_material": "LSO",
+  "crystal_mu_per_mm": 0.087,
+  "crystal_mu_source": "LSO linear attenuation at 511 keV ~0.87 /cm, same assumption as the DMI LBS crystals",
+  "doi_points": 3,
+  "doi_model": "K x K depth quadrature sub-LORs per crystal pair; continuous-scintillator penetration; gaps ignored in weights",
+  "ring_diameter_mm": 820.0,
+  "positron_range": {
+   "enabled": true,
+   "isotope": "F-18",
+   "medium": "water",
+   "C": 0.516,
+   "k1_per_mm": 37.9,
+   "k2_per_mm": 3.1,
+   "source": "Levin & Hoffman, Phys Med Biol 44 (1999) 781, Table 1 (F-18, water), amplitude form C exp(-k1 x)+(1-C) exp(-k2 x); verified: FWHM 0.10 mm, FWTM 1.02 mm (paper: FWTM 1.0 mm)"
+  },
+  "non_collinearity": {
+   "enabled": true,
+   "angular_fwhm_deg": 0.5,
+   "blur_formula": "FWHM = 0.0022 x ring diameter at centre"
+  },
+  "residual_intrinsic_fwhm_mm": [
+   2.727,
+   2.929,
+   3.31
+  ],
+  "residual_intrinsic_note": "PROVISIONAL (derived, as for Omni Legend): published NEMA FWHM at 1 cm, mean of 1/8 and 1/2 axial FOV (radial 3.27, tangential 3.44, axial 3.77 mm; Prenosil 2022 Table 2) minus non-collinearity 0.0022 x 820 mm in quadrature. Not yet fitted with the resolution-check simulation.",
+  "dead_time": "Not simulated: count budgets come from measured prompts/delays, which already include losses; quantitation is relative to known activity.",
+  "pile_up": "Not simulated: negligible energy/position effect at these singles rates for a SiPM 1:1 system.",
+  "tof": {
+   "num_bins": 33,
+   "bin_ps": 142.42424242424244,
+   "bin_mm": 21.348856857575758,
+   "fwhm_ps": 228.0,
+   "window_ns": 4.7,
+   "source": "228 ps FWHM at peak NECR, MRD 85 (Prenosil 2022, verified). ASSUMED: 33 bins spanning the 4.7 ns coincidence window; the vendor TOF binning is not published."
+  },
+  "sss": {
+   "energy_window_keV": [
+    435.0,
+    585.0
+   ],
+   "energy_window_source": "Prenosil 2022 Table 1",
+   "energy_resolution_fwhm": 0.098,
+   "mu_threshold_per_mm": 0.004,
+   "scatter_cell_mm": 20.0,
+   "singles_cell_mm": 12.0,
+   "segment_chunks": 96,
+   "coarse_transaxial": 76,
+   "coarse_axial": 33,
+   "min_cos": 0.2,
+   "seed": 2026113001,
+   "fine_tau_mm": 5.0,
+   "coarse_grid_note": "76 divides 760; 33 axial cells over 1.06 m (~32 mm, as DMI 9 over 25 cm). Numerical sampling assumption."
+  }
+ }
+}

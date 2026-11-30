@@ -38,3 +38,22 @@ source but not identical; **A** assumption.
 
 β is on the CASSOULET scale, $\beta_\text{eff} = \beta \times 1.5\times10^{-4} \times \overline{S}_\text{β mask}$. It is an
 internal empirical scale and is not equivalent to any vendor β.
+
+## Siemens Biograph Vision Quadra (`quadra`), provisional
+
+Sources: Prenosil et al., J Nucl Med 2022;63:476 (NEMA NU 2-2018); Pommranz et al., EJNMMI Phys 2025;12:31
+(digital twin). **Not yet compared with measured Quadra images.**
+
+| Parameter | Value | Status | Source |
+|---|---|---|---|
+| Crystals | LSO 3.2 × 3.2 × 20 mm; 5 × 5 per mini block | V | Prenosil Table 1 |
+| Transaxial | 38 blocks per ring, 760 crystals per ring, 82 cm ring diameter | V | Prenosil Table 1; Pommranz |
+| Axial | 4 segments × 80 crystal rows (320), one crystal width between segments, 106 cm AFOV | V | Pommranz; Prenosil |
+| Axial pitch | 3.2875 mm (segment 263 mm) | D | Vision 600: 26.3 cm / 80 rows |
+| Mini-block gap | 0.99 mm (fills the flat-module width) | A | not published |
+| TOF | 228 ps FWHM | V | Prenosil (MRD 85, peak NECR) |
+| TOF binning | 33 bins × 142.4 ps over the 4.7 ns window | A | vendor binning not published |
+| Energy window, resolution | 435–585 keV, 9.8 % | V / C | Prenosil |
+| Residual detector blur | 2.73 / 2.93 / 3.31 mm | D | NEMA 1 cm FWHM (3.27 / 3.44 / 3.77 mm) minus non-collinearity |
+| Clinical acceptance | MRD 85 (`sample_lors(..., mode="2.5d", max_ring_difference=85)`) | V | Prenosil |
+| Vendor reconstruction | PSF-TOF OSEM 4 × 5, 440 × 440 × 645 at 1.65 mm, 2 mm Gaussian | V | Prenosil (`cp.presets.vendor_osem("quadra")`) |

@@ -57,3 +57,15 @@ def test_object_api_matches_functions():
     b = sm.to_numpy(b)
     m = b > 0.01 * b.max()
     assert np.abs(a - b)[m].max() / np.abs(b[m]).max() < 1e-5
+
+
+def test_quadra_geometry():
+    from cassoulet_pet.physics.geometry import axial_centres, detector_endpoints
+
+    sc = cp.load_scanner("quadra")
+    z = np.array(axial_centres(sc.geometry))
+    assert len(z) == 320 and abs(z.max() - z.min() - 1058.4) < 1
+    e = detector_endpoints(np, np.arange(760), sc.geometry)
+    assert np.all(np.abs(np.hypot(e[:, 0], e[:, 1]) - 410.6) < 1)
+    a, b = cp.sample_lors(sc, 20000, seed=1, mode="2.5d", max_ring_difference=85)
+    assert np.abs(a // 760 - b // 760).max() <= 85

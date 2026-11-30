@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-AVAILABLE = ("dmi_5r", "omni_legend_32")
+AVAILABLE = ("dmi_5r", "omni_legend_32", "quadra")
 
 
 @dataclass

@@ -14,3 +14,15 @@ def recon(scanner):
 
 def beta(scanner):
     return BETA[scanner]
+
+# Vendor clinical reconstruction of the Siemens Biograph Vision Quadra (Prenosil et al. J Nucl Med 2022):
+# PSF-TOF OSEM, 4 iterations x 5 subsets, MRD 85, 440 x 440 x 645 at 1.65 mm, 2 mm Gaussian post-filter.
+# Use with cp.OSEM to compare against Quadra images; no BSREM beta has been validated for this scanner.
+VENDOR_OSEM = {
+    "quadra": dict(iterations=4, subsets=5, max_ring_difference=85, matrix=(440, 440, 645),
+                   voxel_mm=(1.65, 1.65, 1.65), postfilter_fwhm_mm=2.0),
+}
+
+
+def vendor_osem(scanner):
+    return dict(VENDOR_OSEM[scanner])
