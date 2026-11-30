@@ -10,11 +10,11 @@ sphere-to-background ratios (SBR) 2:1, 4:1, 6:1 and 8:1, background about 5 kBq/
 count budget from each measured DICOM header, 3 × 10⁶ sampled LORs, BSREM with the relative-difference prior.
 Measured images: GE Q.Clear. DUETTO values are the published simulation results of the same study.
 
-```{figure} ../_static/evidence/r8/rc_experiment_duetto_cassoulet.png
+```{figure} ../_static/evidence/r8/recovery.png
 :width: 100%
 
-RCmean (left) and RCmax (right) against sphere diameter for the four contrasts. Black: measured scans with a ±10 %
-band (grey); dashed: CASSOULET; dash-dot: DUETTO. Error bars: SD over the three frames.
+RCmean (top) and RCmax (bottom) against sphere diameter for the four contrasts. Black: measured scans, with a
+±10 % band (grey); blue: CASSOULET; grey squares: DUETTO. Error bars: SD over the three frames.
 ```
 
 **Result** (read from the figure; values approximate).
@@ -27,11 +27,6 @@ band (grey); dashed: CASSOULET; dash-dot: DUETTO. Error bars: SD over the three 
   at SBR 8:1, 4:1 and 2:1. DUETTO is closer there.
 - RCmax agrees within the frame-to-frame spread for 6–13 mm spheres, except 4.95 mm.
 
-```{figure} ../_static/evidence/r8/rc_cov_by_contrast.png
-:width: 90%
-
-Recovery and background variability by contrast.
-```
 
 **Limits.** Three frames per acquisition; the sub-6 mm spheres are dominated by partial-volume loss and voxel
 sampling, where a single-voxel offset of the VOI changes RC by more than the band. These are relative endpoints

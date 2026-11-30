@@ -5,16 +5,11 @@ organ labels and refined musculature. Organ FDG activity was assigned per label,
 lung, nodes; solid, necrotic, spiculated, matted and infiltrative) were inserted. A synthetic CT of the same phantom
 gives the attenuation map. Multi-bed static PET on the DMI 5R model.
 
-```{figure} ../_static/evidence/abdominal/abdominal_static_workflow.png
+```{figure} ../_static/evidence/abdominal/abdominal_coronal.png
 :width: 100%
 
-From segmented CT to activity and attenuation maps, simulated acquisition and reconstruction.
-```
-
-```{figure} ../_static/evidence/abdominal/abdominal_static_coronal.png
-:width: 100%
-
-Coronal planes: assigned truth and reconstructions.
+Coronal plane through liver and kidneys (lesion run, radiological orientation): assigned truth and the three
+reconstructions on one grey scale.
 ```
 
 ## Organ recovery (RCmean = reconstructed mean / assigned activity)
@@ -43,10 +38,10 @@ Coronal planes: assigned truth and reconstructions.
 | Node matted 20 mm | 0.63 | 0.65 | 0.54 |
 | Liver infiltrative cluster | 0.39 | 0.25 | 0.21 |
 
-```{figure} ../_static/evidence/abdominal/abdominal_lesions_lesion_metrics.png
-:width: 100%
+```{figure} ../_static/evidence/abdominal/abdominal_lesions.png
+:width: 75%
 
-Lesion recovery against size and reconstruction.
+Lesion RCmean from the table above, by reconstruction. The dashed line is full recovery.
 ```
 
 **What this shows.** The full chain (segmentation → activity and μ maps → count-conditioned acquisition →

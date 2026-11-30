@@ -34,7 +34,7 @@ acquisition, reconstructs the image as the clinic would, and measures the error 
 | **Anatomy** | CT-derived abdomen with 11 lesions | Organ recovery 0.95–1.01 against the assigned truth ([details](docs/source/evidence/abdominal.md)) |
 | **Reproducibility** | Re-run of an archived validation scan | Identical counts (SHA-256) and image ([details](docs/source/evidence/reproduction.md)) |
 
-<p align="center"><img src="docs/source/_static/evidence/two_facility/Fig1_framework.png" width="92%" alt="Simulated vs measured recovery at two facilities"></p>
+<p align="center"><img src="docs/source/_static/evidence/sim_chain.png" width="100%" alt="Simulation chain: true activity, attenuation map, detected counts, simulated scan, and the measured scan of the same phantom"></p>
 
 ## Scale
 
@@ -108,17 +108,7 @@ on a GPU and writes a report. The harness then checks its numbers against answer
 failures back for a retry, and has a second model grade the report. No human is involved, and every step is
 recorded.
 
-```mermaid
-flowchart LR
-    B[Study brief] --> A[AI agent<br/>any model]
-    A -- runs --> G[GPU<br/>simulate + reconstruct]
-    G -- images, metrics --> A
-    A --> R[Report]
-    R --> C{Hidden checks}
-    C -- failed check, by name only --> A
-    C -- passed --> J[Independent<br/>LLM judge]
-    J --> V[Verified study<br/>+ full record]
-```
+<p align="center"><img src="docs/source/_static/assets/harness_flow.svg" width="100%" alt="Harness: study brief, AI agent with one tool, hidden checks with retry, blinded LLM judge, verified or stopped"></p>
 
 **Result.** The task was to reproduce an archived validation scan, given only its inputs and the documentation.
 Three agents from three providers each produced the identical result:

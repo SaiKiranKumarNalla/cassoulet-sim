@@ -9,16 +9,19 @@ imaged at IUCT Oncopole, Toulouse and Rambam Health Care Campus, Haifa, each on 
 25 cm, TOF) and an Omni Legend 32 (6R, 32 cm, non-TOF), five sequential frames per session: 20 measured volumes.
 Simulations used count totals from the measured DICOM headers.
 
-```{figure} ../_static/evidence/two_facility/Fig1_framework.png
+```{figure} ../_static/evidence/sim_chain.png
 :width: 100%
 
-Study design, and simulated versus measured RCmean for all designs at both facilities.
+From the true activity (a) and attenuation map (b), the simulator produces detected counts (c, one ring shown) and
+reconstructs them with the validated settings (d). The measured scan of the same layer on the GE Discovery MI (e) is
+shown on the same grey scale.
 ```
 
-```{figure} ../_static/evidence/two_facility/Fig3_cross_sections_5R.png
+```{figure} ../_static/evidence/two_facility/cross_sections.png
 :width: 100%
 
-Layer-centre planes, 5R: analytical activity map, simulation and both facilities, water-normalised.
+Layer-centre planes of the four layers: truth, then simulation and both facilities for each scanner, on one
+water-normalised grey scale.
 ```
 
 ## Agreement (central-plane VOIs, 27 designs per facility)
@@ -34,19 +37,21 @@ Layer-centre planes, 5R: analytical activity map, simulation and both facilities
 At ±15 % and ±20 %, 473 (82 %) and 521 (90 %) of 576 comparisons were equivalent. The frame-to-frame variability
 of the measurements themselves was 2.2–4.3 %.
 
-```{figure} ../_static/evidence/two_facility/2d_bland_altman.png
+```{figure} ../_static/evidence/two_facility/agreement.png
 :width: 100%
 
-Symmetric percentage difference, simulation minus each facility, RCmean and TBRmean.
+Simulated against measured value per insert (a, d), and Bland–Altman difference per scanner, pooled over both
+facilities (b, c, e, f). Filled: Facility 1; open: Facility 2. The table above gives the per-facility values.
 ```
 
-```{figure} ../_static/evidence/two_facility/2d_tost.png
+```{figure} ../_static/evidence/two_facility/equivalence.png
 :width: 100%
 
-Simulation/measurement ratio with 90 % CI per design and facility; filled markers equivalent at ±10 %.
+Simulated/measured ratio with 90 % confidence interval for every insert, scanner and facility, sorted. Filled:
+equivalent at ±10 % by two one-sided tests (unadjusted); the grey band is ±10 %.
 ```
 
-```{figure} ../_static/evidence/two_facility/3d_texture_agreement.png
+```{figure} ../_static/evidence/two_facility/texture.png
 :width: 100%
 
 Porous-background texture: level, spatial COV, noise grain and structure index.
