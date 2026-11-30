@@ -1,0 +1,16 @@
+# GPU install with the PyTorch backend (statistically equivalent to CuPy; see docs/reproduction.md)
+name: cassoulet-pet-torch
+channels: [pytorch, nvidia, conda-forge]
+dependencies:
+  - python=3.11
+  - cuda-version=12
+  - libparallelproj=1.10.2=cuda*
+  - parallelproj=1.10.2
+  - pytorch>=2.2
+  - pytorch-cuda=12.4
+  - array-api-compat
+  - numpy<2
+  - scipy
+  - nibabel
+  - pip
+  - pip: ["-e ."]

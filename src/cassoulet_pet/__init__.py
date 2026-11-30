@@ -10,14 +10,30 @@ Typical use::
     scan = cp3.simulate_scan(system, activity, mu, mu, cp3.CountBudget(2e8, 4e7, 0.3), seed=1)
     image, info = cp3.bsrem(system, scan, beta=..., psf_fwhm_mm=(...))
 """
-from .attenuation import ct_to_mu511, uniform_mu
-from .backend import get_backend
+
+from .physics.attenuation import ct_to_mu511, uniform_mu
+from .backends import get_backend
 from .io import load_nifti, save_nifti
-from .lesions import (analytic_lesion, insert_analytic, insert_lesion, local_background,
-                      prepare_lesion_from_mask)
-from .projector import PETSystem
+from .lesions import (
+    analytic_lesion,
+    insert_analytic,
+    insert_lesion,
+    local_background,
+    prepare_lesion_from_mask,
+)
+from . import metrics
+from .pipeline import (
+    Setup,
+    build_system,
+    fov_grid,
+    recon_grid,
+    reconstruct,
+    simulate_and_reconstruct,
+)
+from .phantoms import cylinder, iec_like, recovery
+from .projection import PETSystem
 from .recon import bsrem, osem
-from .scanner import load_scanner, lors_from_codes, sample_lors
-from .simulate import CountBudget, ScanData, project, simulate_scan
+from .scanner import ACQUISITION_MODES, load_scanner, lors_from_codes, sample_lors
+from .simulation import CountBudget, ScanData, project, simulate_scan
 
 __version__ = "0.1.0"

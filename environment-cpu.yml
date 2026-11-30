@@ -1,0 +1,12 @@
+# CPU only (NumPy). Correct but slow for full 3D scans; fine for tests and small grids.
+name: cassoulet-pet-cpu
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - parallelproj=1.10.2
+  - libparallelproj=1.10.2
+  - numpy<2
+  - scipy
+  - nibabel
+  - pip
+  - pip: ["-e ."]

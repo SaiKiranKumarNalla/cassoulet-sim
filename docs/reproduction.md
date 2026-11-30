@@ -1,10 +1,39 @@
 # Reproduction of an archived validation scan
 
-Not yet run on a GPU with the packaged code. Run:
+**Test.** Re-simulate and reconstruct one archived validation scan with the packaged code, then compare
+with the archived output. The scan is the GE Discovery MI 5-ring, porous phantom frame F1, 207.6 M prompts,
+3 M sampled LORs, a 256×256×89 grid and 40 BSREM passes.
+
+**Hardware.** Google Colab NVIDIA T4. Environment: CUDA 12.9, CuPy 13.6.0, parallelproj 1.10.2,
+PyTorch 2.14.1 (cu126).
 
 ```bash
 python scripts/reproduce_reference_scan.py --ref <study>/execution/dmi \
-    --results <study>/execution/downloaded/results/dmi/F1 --frame F1 --scanner dmi_5r --out repro_F1
+    --results <study>/execution/downloaded/results/dmi/F1 --frame F1 --scanner dmi_5r \
+    --device cuda --out repro_F1
 ```
 
-and paste `repro_F1/reproduction_report.json` here.
+## Result
+
+| Run | Counts SHA-256 identical | Mean image difference | Largest VOI-mean difference (43 VOIs) |
+|---|---|---|---|
+| **CuPy (reference backend), archived seed** | **yes** | 2.4 × 10⁻⁷ | 2.3 × 10⁻⁷ |
+| PyTorch, archived seed | no (different RNG) | 0.110 | 0.071 |
+| CuPy, *different* seed (Poisson noise floor) | no | 0.109 | 0.075 |
+
+- **The CuPy backend reproduces the archived scan exactly.** The 207,658,461 simulated prompts match
+  bit-for-bit (SHA-256 `2bd4b86d…c4e4`). The reconstruction agrees to float32 rounding.
+  - The adjoint test passes at 1.2 × 10⁻⁸.
+  - The simulation takes 65 s and the full run about 5 min.
+- **The PyTorch backend is statistically equivalent.** Its deterministic parts agree with CuPy to about
+  4 × 10⁻⁸:
+  - expected background (scatter + randoms) sum: 92,993,799 vs 92,993,803;
+  - attenuation × normalisation weights: 30,028,541.6 vs 30,028,540.5.
+
+  Its noisy images differ from the reference by the same amount as a second CuPy noise realisation does.
+  That difference is the Poisson noise floor, not a model difference.
+
+## What this does and does not show
+
+It shows that the released package is the code that produced the validation results in `VALIDATION.md`.
+It is not a new validation against measurements.

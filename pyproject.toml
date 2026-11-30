@@ -3,6 +3,7 @@ name = "cassoulet-pet"
 version = "0.1.0"
 description = "Physics-based 3D PET simulator (DOI, positron range, TOF scatter) with lesion insertion and an optional CT simulator"
 readme = "README.md"
+license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 authors = [{ name = "Sai Kiran Kumar Nalla" }]
 dependencies = [
@@ -13,8 +14,15 @@ dependencies = [
 
 [project.optional-dependencies]
 gpu = ["cupy-cuda12x>=13"]
+torch = ["torch>=2.2", "array-api-compat>=1.4"]
 ct = ["cupy-cuda12x>=13", "spekpy>=2.0", "xraylib>=4.1"]
 dev = ["pytest>=8", "pyflakes"]
+
+[project.urls]
+Homepage = "https://github.com/SaiKiranKumarNalla/cassoulet-sim"
+
+[project.scripts]
+cassoulet-pet = "cassoulet_pet.cli.main:main"
 
 [build-system]
 requires = ["setuptools>=69"]
@@ -28,3 +36,6 @@ cassoulet_pet = ["scanners/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.black]
+line-length = 100

@@ -1,4 +1,5 @@
 """511 keV attenuation maps."""
+
 import numpy as np
 
 MU_WATER_511 = 0.0096  # 1/mm

@@ -8,11 +8,25 @@ q proportional to the slice-mean sensitivity, normalised to a voxel-weighted mea
 No parameter set is calibrated to any vendor reconstruction: beta, the reconstruction PSF and the step are
 user inputs.
 """
+
 from .prior import axial_weights, penalty_gradient
 
 
-def bsrem(system, scan, beta, psf_fwhm_mm, subsets=10, warmup_passes=5, passes=35, step0=0.8,
-          axial_prior=True, beta_mask=None, gamma=2.0, eps=1e-5, callback=None):
+def bsrem(
+    system,
+    scan,
+    beta,
+    psf_fwhm_mm,
+    subsets=10,
+    warmup_passes=5,
+    passes=35,
+    step0=0.8,
+    axial_prior=True,
+    beta_mask=None,
+    gamma=2.0,
+    eps=1e-5,
+    callback=None,
+):
     """Reconstruct ``scan`` (ScanData) on ``system``. Returns (image, info).
 
     beta : penalty strength applied to the RDP gradient (no rescaling is applied)
@@ -34,7 +48,9 @@ def bsrem(system, scan, beta, psf_fwhm_mm, subsets=10, warmup_passes=5, passes=3
         lo, hi = subset(k)
         v = xp.zeros(shape, "f4")
         for sl in system.chunks(lo, hi):
-            v += system.back(xp.broadcast_to(weights[sl, None], (sl.stop - sl.start, NB)).copy(), sl)
+            v += system.back(
+                xp.broadcast_to(weights[sl, None], (sl.stop - sl.start, NB)).copy(), sl
+            )
         bases.append(xp.maximum(H(v), 0))
     S = sum(bases)
     support = S > S.max() * 1e-5
@@ -43,7 +59,7 @@ def bsrem(system, scan, beta, psf_fwhm_mm, subsets=10, warmup_passes=5, passes=3
     if axial_prior:
         q_central = axial_weights(xp, S)
         mask = support if beta_mask is None else xp.asarray(beta_mask, dtype=bool)
-        n_mask = mask.sum(axis=(0, 1)).astype("f8")
+        n_mask = xp.sum(mask, axis=(0, 1), dtype="f8")
         q_factor = float(n_mask.sum() / (q_central.astype("f8") * n_mask).sum())
         q = (q_central * q_factor).astype(S.dtype)
     else:
@@ -76,32 +92,15 @@ def bsrem(system, scan, beta, psf_fwhm_mm, subsets=10, warmup_passes=5, passes=3
         x = advance(x, float(beta), step0 / (1.0 + 0.02 * (it - 1)) ** 0.7)
         if callback:
             callback("penalized", it, x)
-    info = dict(beta=float(beta), psf_fwhm_mm=list(psf_fwhm_mm), subsets=NS, warmup_passes=warmup_passes,
-                passes=passes, step0=step0, axial_prior=axial_prior, axial_q_factor=q_factor,
-                mean_sensitivity=float(S[support].mean()))
+    info = dict(
+        beta=float(beta),
+        psf_fwhm_mm=list(psf_fwhm_mm),
+        subsets=NS,
+        warmup_passes=warmup_passes,
+        passes=passes,
+        step0=step0,
+        axial_prior=axial_prior,
+        axial_q_factor=q_factor,
+        mean_sensitivity=float(S[support].mean()),
+    )
     return x, info
-
-
-def osem(system, scan, psf_fwhm_mm, subsets=10, iterations=3):
-    """Plain OSEM with the same image-space PSF; a quick unpenalised baseline."""
-    xp, nd = system.xp, system.bk.ndimage
-    shape, vv, N, NB = system.shape, system.voxel_mm, system.n_lors, system.nb
-    sigma = [f / 2.354820045 / v for f, v in zip(psf_fwhm_mm, vv)]
-    H = lambda x: nd.gaussian_filter(x, sigma, mode="constant", truncate=4)
-    y, bg, w = scan.counts, scan.background, scan.weights
-    sens = []
-    for k in range(subsets):
-        v = xp.zeros(shape, "f4")
-        for sl in system.chunks(k * N // subsets, (k + 1) * N // subsets):
-            v += system.back(xp.broadcast_to(w[sl, None], (sl.stop - sl.start, NB)).copy(), sl)
-        sens.append(xp.maximum(H(v), 1e-8))
-    x = xp.ones(shape, "f4")
-    for _ in range(iterations):
-        for k in range(subsets):
-            hx = H(x)
-            bp = xp.zeros(shape, "f4")
-            for sl in system.chunks(k * N // subsets, (k + 1) * N // subsets):
-                pred = xp.maximum(system.fwd(hx, sl) * w[sl, None] + bg[sl], 1e-8)
-                bp += system.back(y[sl] / pred * w[sl, None], sl)
-            x *= H(bp) / sens[k]
-    return x

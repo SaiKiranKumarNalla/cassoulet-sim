@@ -1,5 +1,4 @@
-# Reference environment (the one used for the published validation runs): conda-forge, CUDA 12.
-# parallelproj and its compiled library come from conda-forge only.
+# Full GPU install with the CuPy reference backend (bit-exact with the validation runs)
 name: cassoulet-pet
 channels: [conda-forge]
 dependencies:
@@ -12,6 +11,4 @@ dependencies:
   - scipy
   - nibabel
   - pip
-  - pip:
-      - -e .
-# CT extra (optional): add astra-toolbox, spekpy and xraylib.
+  - pip: ["-e ."]
