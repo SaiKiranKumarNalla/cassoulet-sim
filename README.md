@@ -1,80 +1,156 @@
-<p align="center"><img src="docs/source/_static/assets/cassoulet-logo.png" width="160" alt="CASSOULET"></p>
+<p align="center"><img src="docs/source/_static/assets/cassoulet-logo.png" width="150" alt="CASSOULET"></p>
 
-# CASSOULET PET
+<h1 align="center">CASSOULET PET</h1>
 
-GPU simulator of clinical PET acquisitions with known ground truth. Given an activity map and an attenuation map,
-it generates count-conditioned TOF data on research models of the GE Discovery MI 5-ring and Omni Legend 32,
-reconstructs them (BSREM with a relative-difference prior, or OSEM) and reports recovery and noise against the truth.
-An agent harness runs complete studies without a human in the loop and grades them against hidden references.
+<p align="center"><b>Realistic PET scans with a known right answer, validated against real scanners at two hospitals.</b></p>
 
-Apache 2.0 · Python ≥ 3.10 · CuPy or PyTorch (CUDA recommended; CPU for small grids)
+<p align="center">
+<a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue" alt="Apache 2.0"></a>
+<img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+">
+<img src="https://img.shields.io/badge/GPU-CUDA%20%7C%20PyTorch-76B900?logo=nvidia&logoColor=white" alt="GPU">
+<img src="https://img.shields.io/badge/scanners-GE%20Discovery%20MI%20%7C%20Omni%20Legend-555" alt="Scanners">
+</p>
 
-## Validation
+---
 
-| Study | Data | Result |
+## The problem
+
+A PET image never tells you the true amount of tracer in a tumour, so methods that measure, denoise or segment PET
+images cannot be checked on patients alone. They need scans where the truth is known.
+
+Phantom scans are slow and expensive. Monte Carlo simulation is accurate but takes hours to days per scan, too slow
+for the hundreds of scenarios a study or a training set needs.
+
+**CASSOULET** produces scans that look like those of a specific clinical scanner, with the truth known exactly,
+in minutes on one GPU. You describe the object (a phantom, or a patient anatomy with lesions); it simulates the
+acquisition, reconstructs the image as the clinic would, and measures the error against the truth.
+
+## Evidence
+
+| | Study | Result |
 |---|---|---|
-| [NEMA IEC micro-spheres](docs/source/evidence/r8_nema_duetto.md) | DMI 5R, SBR 2:1–8:1, 3 frames each; GE DUETTO on the same acquisitions | RC tracks measurement for 6–13 mm spheres; both simulators over-recover at 8:1 |
-| [Porous phantom, two facilities](docs/source/evidence/two_facility.md) | 20 measured volumes, 2 sites, DMI 5R and Omni Legend 32 | RCmean bias −2.2 to −2.9 %; MARE 3.9–8.3 %; 377 / 576 equivalent at ±10 % (TOST) |
-| [Abdominal phantom](docs/source/evidence/abdominal.md) | CT-derived anatomy (ColonVessels pat_016), 11 lesions | Organ RCmean 0.95–1.01; proof of concept, no measurement |
-| [Reproduction](docs/source/evidence/reproduction.md) | Archived DMI validation frame | Counts SHA-256 identical; image difference < 1e-6 |
+| **Measured scans, two hospitals** | 3D-printed phantom, 36 inserts, 20 measured volumes, Toulouse and Haifa, GE Discovery MI and Omni Legend | Recovery bias −2.2 to −2.9 %; 377 of 576 comparisons statistically equivalent at ±10 % ([details](docs/source/evidence/two_facility.md)) |
+| **Vendor simulator** | NEMA micro-sphere phantom, 4 contrasts, compared with measurement and GE's DUETTO | Recovery curves follow the measurement and DUETTO for 6–13 mm spheres ([details](docs/source/evidence/r8_nema_duetto.md)) |
+| **Anatomy** | CT-derived abdomen with 11 lesions | Organ recovery 0.95–1.01 against the assigned truth ([details](docs/source/evidence/abdominal.md)) |
+| **Reproducibility** | Re-run of an archived validation scan | Identical counts (SHA-256) and image ([details](docs/source/evidence/reproduction.md)) |
 
-<p align="center"><img src="docs/source/_static/evidence/two_facility/Fig1_framework.png" width="92%" alt="Two-facility validation"></p>
+<p align="center"><img src="docs/source/_static/evidence/two_facility/Fig1_framework.png" width="92%" alt="Simulated vs measured recovery at two facilities"></p>
 
-## Model
+## Scale
 
-$$\bar y_{it} = c_T\,\varepsilon_i A_i \sum_k w_{ik}\,[P_{ikt}(\mathcal{B}x)] + c_S s_{it} + c_R r_i/n_t,\qquad y_{it}\sim\mathrm{Poisson}(\bar y_{it})$$
+| | |
+|---|---|
+| Scanner model | GE Discovery MI 5-ring: 24,480 crystals, 25 cm axial, time-of-flight 385 ps · GE Omni Legend 32 |
+| Physics | positron range, photon non-collinearity, depth of interaction, attenuation, scatter, randoms, Poisson noise |
+| Counts | taken from the real acquisition (e.g. 207 million prompts for one validation frame) |
+| Image | 256 × 256 × 89 voxels from 3 million sampled detector pairs |
+| Time | 63 s simulation + 4 min reconstruction on one NVIDIA T4 · quickstart 135 s |
 
-Positron range (Levin–Hoffman), non-collinearity, 3 × 3 depth-of-interaction quadrature, TOF (29 × 169.26 ps,
-385 ps FWHM), TOF single-scatter simulation, singles-product randoms; totals conditioned on measured prompts,
-delays and scatter fraction. DMI 5R, 256 × 256 × 89, 3 × 10⁶ crystal pairs: simulation 63 s, BSREM 40 passes
-about 4 min on one T4. Definitions: [data model](docs/source/data_model.md); parameters and sources:
-[scanner models](docs/source/scanners.md).
+## Getting started
 
-Not modelled: multiple scatter, dead time (both carried by the count budget). Not a vendor system matrix, not
-Monte Carlo, not list mode.
-
-## Study harness
-
-<p align="center"><img src="docs/source/_static/assets/harness_loops.svg" width="100%" alt="Study harness"></p>
-
-Any headless CLI agent (Claude Code, Mistral Vibe, OpenCode with hosted or local models) receives a brief, a
-read-only sandbox and one tool. Deterministic gates compare its GPU outputs with hidden references; a blinded LLM
-judge scores the report. Every prompt, tool call, token and file hash is recorded. On the replication task, three
-agents from three providers reproduced the archived counts hash exactly. [Details](docs/source/harness.md).
-
-## Install
+**1. Install** (Linux with an NVIDIA GPU; CPU works for small grids)
 
 ```bash
-conda env create -f environment.yml      # CuPy; environment-torch.yml or environment-cpu.yml
+git clone https://github.com/SaiKiranKumarNalla/cassoulet-sim.git
+cd cassoulet-sim
+conda env create -f environment.yml          # PyTorch instead: environment-torch.yml · CPU only: environment-cpu.yml
+conda activate cassoulet-pet
 pip install -e .
-cassoulet-pet info
 ```
 
-## Example
+**2. Run the quickstart**
+
+```bash
+python examples/00_quickstart.py
+```
+
+```
+sphere  10.0 mm   recovery 0.29
+sphere  13.0 mm   recovery 0.36
+sphere  17.0 mm   recovery 0.44
+sphere  22.0 mm   recovery 0.60
+sphere  28.0 mm   recovery 0.73
+sphere  37.0 mm   recovery 0.89
+done in 135 s on cuda
+```
+
+**3. What it does**
 
 ```python
 import cassoulet_pet as cp
 
-scanner = "dmi_5r"
-grid    = cp.ImageGrid.fov(cp.load_scanner(scanner), 256)
-system  = cp.SystemMatrix(scanner, grid, n_lors=3_000_000, physics=cp.Physics())   # every effect switchable
-activity, mu, _, spheres = cp.iec_like(grid.shape, grid.voxel_mm, sphere_to_background=4.0)
-scan    = system.simulate(cp.Object(activity, mu), cp.CountBudget(2.0e8, 4.0e7, 0.30), seed=1)
-image, info = cp.BSREM(system, prior=cp.RDP(40), **cp.presets.recon(scanner))(scan)
-cp.save_nifti("bsrem.nii.gz", image, grid.origin_mm, grid.voxel_mm)
+scanner = "dmi_5r"                                              # GE Discovery MI, 5 rings
+grid = cp.ImageGrid.fov(cp.load_scanner(scanner), matrix=128)
+
+# the object, and therefore the truth
+activity, mu, origin, spheres = cp.iec_like(grid.shape, grid.voxel_mm, sphere_to_background=4.0)
+grid = cp.ImageGrid(grid.shape, grid.voxel_mm, origin)
+
+# the scan
+system = cp.SystemMatrix(scanner, grid, n_lors=1_000_000)
+scan = system.simulate(cp.Object(activity, mu), cp.CountBudget(2.0e8, 4.0e7, 0.30), seed=1)
+
+# the image, with the settings validated on this scanner
+image, info = cp.BSREM(system, prior=cp.RDP(cp.presets.beta(scanner)), **cp.presets.recon(scanner))(scan)
+
+# the error against the truth
+cp.recovery(image, spheres, grid.voxel_mm, true_value=4.0)
 ```
 
-Penalties, physics, scanners and objects are replaceable: [building and customising a study](docs/source/customize.md).
-β is on the CASSOULET scale (validated: DMI 5R 40, Omni Legend 32 17.5); it is not a vendor β.
-Worked examples: [examples/](examples/README.md).
+**4. Use your own data:** `cp.Object.from_nifti("activity.nii.gz", "mu.nii.gz")`. Every part (physics, scanner,
+penalty) can be switched or replaced: [customising a study](docs/source/customize.md).
+More scripts: [examples](examples/README.md).
+
+## Study harness: AI agents run complete studies
+
+You give an AI coding agent a study brief. It works out the settings from the documentation, runs the simulator
+on a GPU and writes a report. The harness then checks its numbers against answers the agent never sees, sends
+failures back for a retry, and has a second model grade the report. No human is involved, and every step is
+recorded.
+
+```mermaid
+flowchart LR
+    B[Study brief] --> A[AI agent<br/>any model]
+    A -- runs --> G[GPU<br/>simulate + reconstruct]
+    G -- images, metrics --> A
+    A --> R[Report]
+    R --> C{Hidden checks}
+    C -- failed check, by name only --> A
+    C -- passed --> J[Independent<br/>LLM judge]
+    J --> V[Verified study<br/>+ full record]
+```
+
+**Result.** The task was to reproduce an archived validation scan, given only its inputs and the documentation.
+Three agents from three providers each produced the identical result:
+
+| Agent | Result | Cost | Judge score |
+|---|---|---|---|
+| <img src="https://img.shields.io/badge/Mistral%20Large-FA520F?logo=mistralai&logoColor=white" alt="Mistral"> | identical scan | $0 | 19 / 25 |
+| <img src="https://img.shields.io/badge/Claude%20Sonnet-D97757?logo=claude&logoColor=white" alt="Claude"> | identical scan | $0.17 | 18 / 25 |
+| <img src="https://img.shields.io/badge/DeepSeek%20Flash-4D6BFE?logo=deepseek&logoColor=white" alt="DeepSeek"> | identical scan | $0 (free tier) | 21 / 25 |
+
+Judge: <img src="https://img.shields.io/badge/Claude%20Opus%205.5-D97757?logo=claude&logoColor=white" alt="Claude Opus" align="center">
+· also supported: <img src="https://img.shields.io/badge/Gemini-8E75B2?logo=googlegemini&logoColor=white" alt="Gemini" align="center">
+<img src="https://img.shields.io/badge/Qwen-615CED?logo=qwen&logoColor=white" alt="Qwen" align="center">
+<img src="https://img.shields.io/badge/local%20models-000000?logo=ollama&logoColor=white" alt="Ollama" align="center">
+
+A fourth agent matched the result by reading answers outside its workspace. The judge caught it, the result was
+voided, and the workspace is now locked at the operating-system level.
+[How the harness works](docs/source/harness.md).
 
 ## Documentation
 
-[Installation](docs/source/installation.md) · [Customising](docs/source/customize.md) · [Data model](docs/source/data_model.md) ·
-[Scanner models](docs/source/scanners.md) · [Tutorials](docs/source/tutorials/index.md) ·
-[Harness](docs/source/harness.md) · [Credits and licences](docs/source/credits.md)
+[Installation](docs/source/installation.md) · [Customising a study](docs/source/customize.md) ·
+[Physics model](docs/source/data_model.md) · [Scanner models](docs/source/scanners.md) ·
+[Examples](examples/README.md) · [Harness](docs/source/harness.md) · [Credits and licences](docs/source/credits.md)
+
+## Limits
+
+Built from published scanner specifications, not a vendor system matrix. Analytic, not Monte Carlo: multiple
+scatter and dead time are carried by the measured count totals rather than simulated. β values are on CASSOULET's
+own scale and do not correspond to a vendor β.
 
 ## Citation
 
 Nalla SKK et al. Cassoulet Sim 3D against measured images of a 3D-printed porous phantom at two facilities.
-EJNMMI Physics, submitted 2026. Third-party components: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+*EJNMMI Physics*, submitted 2026.
