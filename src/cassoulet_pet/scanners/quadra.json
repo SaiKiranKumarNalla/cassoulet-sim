@@ -1,6 +1,6 @@
 {
  "name": "quadra",
- "description": "Siemens Biograph Vision Quadra (106 cm AFOV, TOF). Research geometry from published specifications (Prenosil et al. J Nucl Med 2022; Pommranz et al. EJNMMI Phys 2025); not a vendor system matrix. Provisional: not yet validated against measured Quadra images.",
+ "description": "Siemens Biograph Vision Quadra (106 cm AFOV, TOF). Research geometry from published specifications (Prenosil et al. J Nucl Med 2022; Pommranz et al. EJNMMI Phys 2025); not a vendor system matrix. Provisional: NEMA resolution reproduced within 0.26 mm; one measured volunteer image used as input (null test), count level not yet matched.",
  "tof": true,
  "geometry": {
   "model": "quadra_polygon_segments_v1",
@@ -23,7 +23,7 @@
    "verified": "LSO 3.2x3.2x20 mm; 5x5 crystals per mini block; 38 detector blocks per ring; 32 detector rings; 82 cm detector ring diameter; 106 cm AFOV; 78 cm transaxial FOV; energy window 435-585 keV; coincidence window 4.7 ns (Prenosil 2022 Table 1). 4 axial segments x 80 crystals, 760 crystals per ring, segments separated by one crystal width, bore 82 cm face to face (Pommranz 2025).",
    "derived": "Axial pitch 3.2875 mm from Vision 600 AFOV 26.3 cm / 80 rows; 4 x 263.0 + 3 x 3.2 = 1061.6 mm consistent with 106 cm. Transaxial: 38 flat modules of 4 mini blocks x 5 crystals = 760; face apothem 410 mm; module width 2*410*tan(pi/38).",
    "assumed": "Crystal gap 0 within a mini block; mini-block gap fills the module width; uniform cell centres within a segment; block gaps inside a segment not modelled.",
-   "validation": "Research geometry, not calibrated. Pending comparison with measured Quadra images."
+   "validation": "Research geometry, not calibrated. NEMA resolution check and one-volunteer null test done (docs/source/evidence); noise level not yet matched to measured scans."
   },
   "transaxial": {
    "modules": 38,
