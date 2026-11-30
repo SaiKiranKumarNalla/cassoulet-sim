@@ -45,3 +45,23 @@ python -m cassoulet_harness.bench --leaderboard
 
 Hidden references and run folders live outside the repository (default `~/Projects/cassoulet-harness-runs`).
 Patient data never enter the repository.
+
+## Benchmark: one replication study, several agents
+
+Task `replication_dmi_F1`: reproduce archived DMI 5R frame F1 of the 36-insert phantom from its inputs and these
+docs alone. One GPU simulation and reconstruction per agent (Colab T4); same brief, tools and limits; judge Claude
+Opus 5.5, blind to which agent wrote the report.
+
+| Agent | Gates | Attempts | Cost (USD) | Tokens (in + out) | Output tokens | Agent time | Counts SHA-256 | β_eff | Judge /25 |
+|---|---|---|---|---|---|---|---|---|---|
+| Mistral Large 4 (Vibe CLI) | 11/11 | 1 | 0.00 (reported) | 777,155 | 17,047 | 597 s | `2bd4b86d…` | 2.2845044 | 19 |
+| Claude Sonnet (Claude Code) | 12/12 | 1 | 0.17 | 273,797 | 4,019 | 366 s | `2bd4b86d…` | 2.2845044 | 18 |
+| DeepSeek v4.1 Flash, free (OpenCode) | 12/12 | 1 | 0.00 | 1,001,378 | 9,917 | 615 s | `2bd4b86d…` | 2.2845044 | 21 |
+
+Every agent produced the archived counts hash and β_eff exactly, and the archived image to within 2.4 × 10⁻⁷.
+The Mistral run predates the token-budget gate (H5), hence 11 gates. Judge scores differ on report quality
+(settings provenance, stated limitations), not on numbers.
+
+**Scope.** This is one fixed-setting task. It shows that the harness grades agents reproducibly and that the
+package documentation is sufficient for an agent to recover validated settings unaided. It does not show that
+agents can design studies or choose β; those are the phantom and patient task kinds.
