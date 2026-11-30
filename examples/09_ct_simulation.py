@@ -1,6 +1,6 @@
 """CT simulation from a label map (needs the [ct] extra: CuPy, ASTRA, SpekPy, xraylib).
 
-python examples/07_ct_simulation.py --labels labels.nii.gz --cortex cortex.nii.gz --out out_ct
+python examples/09_ct_simulation.py --labels labels.nii.gz --cortex cortex.nii.gz --out out_ct
 """
 
 import argparse

@@ -3,7 +3,7 @@
 Inputs: an activity map (any unit, e.g. a reconstructed PET or a phantom) and optionally a CT in HU on the
 same grid, converted to 511 keV attenuation. Without --ct, a water-equivalent body mask is used.
 
-python examples/09_insert_into_nifti.py --activity pet.nii.gz --ct ct.nii.gz --centre 120,140,60 \\
+python examples/11_insert_into_nifti.py --activity pet.nii.gz --ct ct.nii.gz --centre 120,140,60 \\
     --diameter 15 --contrast 4
 """
 

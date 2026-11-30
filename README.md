@@ -97,7 +97,9 @@ image, info = cp.BSREM(system, prior=cp.RDP(cp.presets.beta(scanner)), **cp.pres
 cp.recovery(image, spheres, grid.voxel_mm, true_value=4.0)
 ```
 
-**4. Use your own data:** `cp.Object.from_nifti("activity.nii.gz", "mu.nii.gz")`. Every part (physics, scanner,
+**4. Use your own data:** `cp.Object.from_nifti("activity.nii.gz", "mu.nii.gz")`, or on the command line
+`cassoulet-pet scan --activity activity.nii.gz --mu mu.nii.gz --save-scan --out run` (re-reconstruct the saved scan
+with `cassoulet-pet reconstruct --run run --recon osem`). Every part (physics, scanner,
 penalty) can be switched or replaced: [customising a study](docs/source/customize.md).
 More scripts: [examples](examples/README.md).
 
