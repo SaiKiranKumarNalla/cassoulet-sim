@@ -9,23 +9,6 @@ The scanner models (GE Discovery MI 5-ring, GE Omni Legend 32) are research mode
 specifications, not vendor system matrices. Count totals are taken from measured acquisitions, so quantitation is
 relative to the known activity.
 
-## In plain terms
-
-A PET scan shows where a radioactive tracer is in the body. To test a scanner setting, a reconstruction method or
-an AI model, you need images where **the true answer is known**, and real patients never give you that.
-
-CASSOULET makes such images. You describe an object (a phantom or a patient-like anatomy with lesions), it
-simulates what a real GE scanner would record, reconstructs the image the way the clinic would, and measures how
-far the result is from the truth. It is a **simulator with its own reconstruction and analysis**, not a scanner
-reconstruction product and not a CAD tool.
-
-It sits between fast image-based simulators and slow Monte Carlo ones: physics detailed enough to match measured
-scans at two hospitals, fast enough (minutes on one GPU) to run hundreds of scenarios. A **study harness** can run whole studies hands-off: an AI agent designs, runs and reports a study, and the harness checks the result against hidden ground truth.
-
-```{figure} _static/assets/where_cassoulet_sits.png
-:width: 100%
-```
-
 | Evidence | Result |
 |---|---|
 | [NEMA micro-spheres vs measurement and DUETTO](evidence/r8_nema_duetto.md) | RC curves for 3.95–12.43 mm spheres at SBR 2:1–8:1 track the measured DMI scans and GE's DUETTO simulator; both simulators over-recover at SBR 8:1, CASSOULET most at 5 mm |
