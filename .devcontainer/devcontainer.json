@@ -1,0 +1,12 @@
+{
+  "name": "cassoulet-pet (CPU)",
+  "image": "mcr.microsoft.com/devcontainers/miniconda:3",
+  "postCreateCommand": "conda env create -q -f environment-cpu.yml && conda run -n cassoulet-pet-cpu pip install -q pytest matplotlib",
+  "customizations": {
+    "vscode": {
+      "settings": { "python.defaultInterpreterPath": "/opt/conda/envs/cassoulet-pet-cpu/bin/python" },
+      "extensions": ["ms-python.python"]
+    }
+  },
+  "hostRequirements": { "cpus": 4, "memory": "8gb" }
+}
