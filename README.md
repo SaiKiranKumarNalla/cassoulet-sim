@@ -55,19 +55,22 @@ cassoulet-pet info
 ```python
 import cassoulet_pet as cp
 
-setup = cp.build_system("dmi_5r", *cp.fov_grid("dmi_5r", 256), n_lors=3_000_000)
-activity, mu, _, spheres = cp.iec_like(setup.shape, setup.voxel_mm, sphere_to_background=4.0)
-scan = cp.simulate_scan(setup.system, activity, mu, mu, cp.CountBudget(2.0e8, 4.0e7, 0.30), seed=1)
-image = cp.reconstruct(setup, scan, method="bsrem", beta=40, psf_fwhm_mm=(3.6125, 3.6125, 3.825))
-cp.save_nifti("bsrem.nii.gz", image, setup.origin_mm, setup.voxel_mm)
+scanner = "dmi_5r"
+grid    = cp.ImageGrid.fov(cp.load_scanner(scanner), 256)
+system  = cp.SystemMatrix(scanner, grid, n_lors=3_000_000, physics=cp.Physics())   # every effect switchable
+activity, mu, _, spheres = cp.iec_like(grid.shape, grid.voxel_mm, sphere_to_background=4.0)
+scan    = system.simulate(cp.Object(activity, mu), cp.CountBudget(2.0e8, 4.0e7, 0.30), seed=1)
+image, info = cp.BSREM(system, prior=cp.RDP(40), **cp.presets.recon(scanner))(scan)
+cp.save_nifti("bsrem.nii.gz", image, grid.origin_mm, grid.voxel_mm)
 ```
 
+Penalties, physics, scanners and objects are replaceable: [building and customising a study](docs/source/customize.md).
 β is on the CASSOULET scale (validated: DMI 5R 40, Omni Legend 32 17.5); it is not a vendor β.
 Worked examples: [examples/](examples/README.md).
 
 ## Documentation
 
-[Installation](docs/source/installation.md) · [Data model](docs/source/data_model.md) ·
+[Installation](docs/source/installation.md) · [Customising](docs/source/customize.md) · [Data model](docs/source/data_model.md) ·
 [Scanner models](docs/source/scanners.md) · [Tutorials](docs/source/tutorials/index.md) ·
 [Harness](docs/source/harness.md) · [Credits and licences](docs/source/credits.md)
 

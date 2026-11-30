@@ -42,9 +42,9 @@ def test_grid_fov():
 def test_object_api_matches_functions():
     pytest.importorskip("parallelproj")
     sc = cp.load_scanner("dmi_5r")
-    grid = cp.ImageGrid((32, 32, 20), (8.0, 8.0, 8.0))
-    sm = cp.SystemMatrix(sc, grid, n_lors=20_000, lor_seed=3, device="cpu")
-    act = np.zeros(grid.shape, "f4"); act[8:24, 8:24, 5:15] = 1
+    grid = cp.ImageGrid((64, 64, 20), (8.0, 8.0, 8.0))  # TOF-sign probe needs > 41 voxels across
+    sm = cp.SystemMatrix(sc, grid, n_lors=20_000, lor_seed=3, device="auto")
+    act = np.zeros(grid.shape, "f4"); act[20:44, 20:44, 5:15] = 1
     mu = act * 0.0096
     budget = cp.CountBudget(2e6, 4e5, 0.3)
     s1 = sm.simulate(cp.Object(act, mu), budget, seed=1)
@@ -52,4 +52,8 @@ def test_object_api_matches_functions():
     assert s1.qc["counts_sha256"] == s2.qc["counts_sha256"]
     a, _ = cp.BSREM(sm, prior=cp.RDP(40), psf_fwhm_mm=(6, 6, 6), subsets=2)(s1, passes=2, warmup_passes=1)
     b, _ = cp.bsrem(sm.system, s1, beta=40, psf_fwhm_mm=(6, 6, 6), subsets=2, passes=2, warmup_passes=1)
-    assert np.array_equal(a, sm.to_numpy(b))
+    # Counts are bit-identical; reconstructions are not, because CUDA back-projection accumulates with atomic adds
+    # (the same function run twice differs by ~1e-6 of the image maximum).
+    b = sm.to_numpy(b)
+    m = b > 0.01 * b.max()
+    assert np.abs(a - b)[m].max() / np.abs(b[m]).max() < 1e-5

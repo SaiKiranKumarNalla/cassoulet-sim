@@ -1,7 +1,7 @@
-"""Reproduce an archived validation scan bit-for-bit (CuPy) and compare reconstructions.
+"""Two-facility porous phantom: reproduce archived DMI 5R frame F1 bit for bit and compare with the archive.
 
 Needs the reference inputs (template_inputs.npz, mu_truth.npy, lor_codes.npy, metric VOIs) and the archived
-results. See docs/reproduction.md. This wraps scripts/reproduce_reference_scan.py.
+results. See docs/source/evidence/reproduction.md. This wraps scripts/reproduce_reference_scan.py.
 """
 
 import runpy
