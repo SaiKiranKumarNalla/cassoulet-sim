@@ -126,6 +126,9 @@ def main():
         scan = sm.simulate(cp.Object(bq_ml, mu), budget, seed=1)
         img = cp.OSEM(sm, psf_fwhm_mm=psf, subsets=vendor["subsets"])(scan, iterations=vendor["iterations"])
         img = np.nan_to_num(img)  # 0/0 where a voxel has no sensitivity (outside the body without resolution model)
+        raw_suv = img * (a.weight_kg * 1e3) / (a.injected_mbq * 1e6)
+        if a.downsample == 1:  # unsmoothed reconstruction in SUV on the input grid, for post-filtering by the user
+            nib.save(nib.Nifti1Image(raw_suv.astype("f4"), P.affine), out / f"recon_{name}_unsmoothed_SUV.nii.gz")
         if post:
             img = gaussian_filter(img, [post * FWHM2SIG / v for v in voxel])
         img_suv = img * (a.weight_kg * 1e3) / (a.injected_mbq * 1e6)
