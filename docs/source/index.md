@@ -37,6 +37,7 @@ tutorials/index
 evidence/r8_nema_duetto
 evidence/two_facility
 evidence/abdominal
+evidence/quadra_resolution
 evidence/reproduction
 ```
 

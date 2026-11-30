@@ -42,7 +42,7 @@ internal empirical scale and is not equivalent to any vendor β.
 ## Siemens Biograph Vision Quadra (`quadra`), provisional
 
 Sources: Prenosil et al., J Nucl Med 2022;63:476 (NEMA NU 2-2018); Pommranz et al., EJNMMI Phys 2025;12:31
-(digital twin). **Not yet compared with measured Quadra images.**
+(digital twin). NEMA spatial resolution reproduced within 0.26 mm mean ([evidence](evidence/quadra_resolution.md)); **not yet compared with patient images.**
 
 | Parameter | Value | Status | Source |
 |---|---|---|---|
