@@ -1,0 +1,102 @@
+{
+ "name": "dmi_5r",
+ "description": "GE Discovery MI, 5 rings (25 cm AFOV), TOF. Research geometry from public specifications; not a vendor system matrix.",
+ "tof": true,
+ "geometry": {
+  "model": "dmi5_polygon_modules_v1",
+  "crystal_rows": 45,
+  "crystals_per_row": 544,
+  "radius_mm": 372.0,
+  "axial_blocks": 5,
+  "rows_per_block": 9,
+  "axial_block_extent_mm": 47.84,
+  "axial_block_gap_mm": 2.8,
+  "detector_axial_extent_mm": 250.4,
+  "nominal_afov_mm": 250.0,
+  "axial_crystal_size_mm": 5.3,
+  "crystal_depth_mm": 25.0,
+  "doi_model": "none_point_endpoints",
+  "transaxial_model": "polygon_modules",
+  "provenance": {
+   "block_extent_gap": "released header f5.h5, Zenodo 18429509; different dataset",
+   "within_block_pitch": "derived as block extent / 9; uniform cell centres assumption",
+   "radius_mm": "inherited 372 mm endpoint radius; effective interaction radius unvalidated",
+   "crystal_size_depth": "published DMI dimensions; metadata only, finite crystal integration absent",
+   "transaxial": "2026-10-13: promoted tested polygon. 0.02 mm crystal gap and 372 mm apothem are assumptions; 0.3 mm block gap from public reference header. Not matched calibration."
+  },
+  "transaxial": {
+   "modules": 34,
+   "blocks_per_module": 4,
+   "crystals_per_block": 4,
+   "crystal_width_mm": 3.95,
+   "crystal_gap_mm": 0.02,
+   "block_gap_mm": 0.3,
+   "face_apothem_mm": 372.0,
+   "module_width_mm": 64.5
+  }
+ },
+ "detector_response": {
+  "periods": 34,
+  "depth": 0.1,
+  "width_sigma_fraction_period": 0.08,
+  "phase_cycles": 0.0,
+  "enabled": true
+ },
+ "physics": {
+  "version": "physics_v2_2026-10-14",
+  "crystal_depth_mm": 25.0,
+  "crystal_material": "LBS (lutetium-based, LYSO-like)",
+  "crystal_mu_per_mm": 0.087,
+  "crystal_mu_source": "LYSO linear attenuation at 511 keV ~0.87 /cm (attenuation length ~11.5 mm); LBS assumed equal",
+  "doi_points": 3,
+  "doi_model": "K x K depth quadrature sub-LORs per crystal pair; continuous-scintillator penetration; gaps ignored in weights",
+  "ring_diameter_mm": 761.12,
+  "positron_range": {
+   "enabled": true,
+   "isotope": "F-18",
+   "medium": "water",
+   "C": 0.516,
+   "k1_per_mm": 37.9,
+   "k2_per_mm": 3.1,
+   "source": "Levin & Hoffman, Phys Med Biol 44 (1999) 781, Table 1 (F-18, water), amplitude form C exp(-k1 x)+(1-C) exp(-k2 x); verified: FWHM 0.10 mm, FWTM 1.02 mm (paper: FWTM 1.0 mm)"
+  },
+  "non_collinearity": {
+   "enabled": true,
+   "angular_fwhm_deg": 0.5,
+   "blur_formula": "FWHM = 0.0022 x ring diameter at centre"
+  },
+  "residual_intrinsic_fwhm_mm": [
+   3.0,
+   3.0,
+   3.13
+  ],
+  "residual_intrinsic_note": "Fitted by mc_resolution_check.py to published 1 cm FWHM (x,y = mean of radial/tangential fits; z = near-transverse axial fit). See resolution_fit.json.",
+  "dead_time": "Not simulated: count budgets come from measured prompts/delays, which already include losses; quantitation is relative to known activity.",
+  "pile_up": "Not simulated: negligible energy/position effect at these singles rates for a SiPM 1:1 system.",
+  "tof": {
+   "num_bins": 29,
+   "bin_ps": 169.26,
+   "bin_mm": 25.371435720539996,
+   "fwhm_ps": 385.0,
+   "window_ns": 4.90854,
+   "source": "GE raw-data TOF unit 13.02 ps x 13 per bin, 29 bins (PyTomography io/PET/ge.py; STIR 377 x 13 ps mashed by 13). 385 ps resolution is assumed, not in GE files."
+  },
+  "sss": {
+   "energy_window_keV": [
+    425.0,
+    650.0
+   ],
+   "energy_window_source": "DICOM 0054,0014/0015 and 0009,1054/1055 (clinical DMI headers)",
+   "energy_resolution_fwhm": 0.094,
+   "mu_threshold_per_mm": 0.004,
+   "scatter_cell_mm": 20.0,
+   "singles_cell_mm": 12.0,
+   "segment_chunks": 96,
+   "coarse_transaxial": 68,
+   "coarse_axial": 9,
+   "min_cos": 0.2,
+   "seed": 2026101401,
+   "fine_tau_mm": 5.0
+  }
+ }
+}

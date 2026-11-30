@@ -1,0 +1,104 @@
+{
+ "name": "omni_legend_32",
+ "description": "GE Omni Legend 32 cm, non-TOF research prototype. Residual blur is provisional; geometry partly assumed (see provenance).",
+ "tof": false,
+ "geometry": {
+  "model": "omni32_polygon_modules_assumed_v1",
+  "crystal_rows": 72,
+  "crystals_per_row": 528,
+  "radius_mm": 362.7,
+  "axial_blocks": 6,
+  "rows_per_block": 12,
+  "axial_block_extent_mm": 53.333333333333336,
+  "axial_block_gap_mm": 0.0,
+  "detector_axial_extent_mm": 320.0,
+  "nominal_afov_mm": 320.0,
+  "axial_crystal_size_mm": 4.1,
+  "crystal_depth_mm": 30.0,
+  "doi_model": "interval_depth_quadrature_in_physics",
+  "transaxial_model": "polygon_modules",
+  "provenance": {
+   "published": "22 modules; 24 blocks/module; 6x12 crystals/block; 4.1x4.1x30 mm; face separation725.4mm; nominal AFOV320mm",
+   "derived": "6 axial blocks x12 rows; 4 transverse blocks x6 crystals; 528x72=38016 crystals",
+   "assumed_axial": "Uniform cell centres spanning320mm cell envelope. Cell pitch320/72; axial block extent320/6 and gap0 are bookkeeping assumptions, not measured block dimensions.",
+   "assumed_transaxial": "Four contiguous blocks per flat module; crystal/block gaps0 pending source measurement; width98.4mm derived from24x4.1. Module phase follows DMI indexing convention.",
+   "radius": "362.7mm face apothem; recon effective depth calculated from declared BGO approximation",
+   "doi": "geometry returns front-face centres; model.py adds 3x3 depth quadrature using physics.py",
+   "validation": "Research geometry, not calibrated vendor system matrix"
+  },
+  "transaxial": {
+   "modules": 22,
+   "blocks_per_module": 4,
+   "crystals_per_block": 6,
+   "crystal_width_mm": 4.1,
+   "crystal_gap_mm": 0.0,
+   "block_gap_mm": 0.0,
+   "face_apothem_mm": 362.7,
+   "module_width_mm": 98.4
+  }
+ },
+ "detector_response": {
+  "periods": 22,
+  "depth": 0.1,
+  "width_sigma_fraction_period": 0.08,
+  "phase_cycles": 0.0,
+  "enabled": false
+ },
+ "physics": {
+  "crystal_depth_mm": 30.0,
+  "crystal_material": "BGO",
+  "crystal_mu_per_mm": 0.096,
+  "crystal_mu_source": "Representative BGO value; assumed model coefficient, not measured GE LightBurst composition. Sensitivity study/calibration required.",
+  "doi_points": 3,
+  "doi_model": "3x3 interval quadrature, nominal pair-efficiency renormalisation, inherited mathematical formulation",
+  "ring_diameter_mm": 742.6649364505735,
+  "positron_range": {
+   "enabled": true,
+   "isotope": "F-18",
+   "medium": "water",
+   "C": 0.516,
+   "k1_per_mm": 37.9,
+   "k2_per_mm": 3.1,
+   "source": "Levin & Hoffman, Phys Med Biol 44 (1999) 781, Table 1 (F-18, water), amplitude form C exp(-k1 x)+(1-C) exp(-k2 x); verified: FWHM 0.10 mm, FWTM 1.02 mm (paper: FWTM 1.0 mm)"
+  },
+  "non_collinearity": {
+   "enabled": true,
+   "angular_fwhm_deg": 0.5,
+   "blur_formula": "FWHM = 0.0022 x ring diameter at centre"
+  },
+  "residual_intrinsic_fwhm_mm": [
+   3.3531167820533225,
+   3.5302396737456267,
+   3.2190980342461812
+  ],
+  "residual_intrinsic_note": "PROVISIONAL effective Gaussian from published on-axis OSEM widths minus non-collinearity in quadrature. Includes unseparated finite-crystal/position effects; NOT a fitted intrinsic response or vendor PSF. DOI/range still explicitly present.",
+  "dead_time": "Not simulated: count budgets come from measured prompts/delays, which already include losses; quantitation is relative to known activity.",
+  "pile_up": "Not simulated: negligible energy/position effect at these singles rates for a SiPM 1:1 system.",
+  "tof": {
+   "enabled": false,
+   "num_bins": null,
+   "bin_ps": null,
+   "fwhm_ps": null,
+   "coincidence_window_ns": 6.93
+  },
+  "sss": {
+   "energy_window_keV": [
+    435.0,
+    580.0
+   ],
+   "energy_window_source": "Published Omni32 and consistent with clinical OMNI DICOM private upper/lower energy values; private field semantics inherited.",
+   "energy_resolution_fwhm": 0.098,
+   "mu_threshold_per_mm": 0.004,
+   "scatter_cell_mm": 20.0,
+   "singles_cell_mm": 12.0,
+   "segment_chunks": 96,
+   "coarse_transaxial": 66,
+   "coarse_axial": 9,
+   "min_cos": 0.2,
+   "seed": 2026101401,
+   "fine_tau_mm": 5.0,
+   "coarse_grid_note": "66 divides 528; DMI 68 does not. Numerical sampling assumption, not detector geometry."
+  },
+  "model": "omni_nontof_research_prototype_2026-10-22"
+ }
+}

@@ -1,0 +1,17 @@
+# Reference environment (the one used for the published validation runs): conda-forge, CUDA 12.
+# parallelproj and its compiled library come from conda-forge only.
+name: cassoulet-pet
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - cuda-version=12
+  - libparallelproj=1.10.2=cuda*
+  - parallelproj=1.10.2
+  - cupy=13.6
+  - numpy<2
+  - scipy
+  - nibabel
+  - pip
+  - pip:
+      - -e .
+# CT extra (optional): add astra-toolbox, spekpy and xraylib.
