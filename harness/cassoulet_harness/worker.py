@@ -17,6 +17,12 @@ def _status(res, **kw):
     (res / "status.json").write_text(json.dumps(dict(kw, time=time.time())))
 
 
+def _save_scan(res, scan, bk, name="scan"):
+    """Keep the raw simulated data (counts, additive background, weights) so recon can be re-run without re-simulating."""
+    np.savez_compressed(res / f"{name}.npz", counts=bk.asnumpy(scan.counts),
+                        background=bk.asnumpy(scan.background), weights=bk.asnumpy(scan.weights))
+
+
 def run_replication(job, spec, res, device):
     """Re-simulate an archived scan from its archived inputs (reference dir given by CPH_REFERENCE_DIR)."""
     import os
@@ -40,6 +46,7 @@ def run_replication(job, spec, res, device):
     _status(res, state="running", step="simulate")
     scan = cp.simulate_scan(system, truth, mu_truth, mu, budget, seed=int(spec["noise_seed"]))
     t_sim = time.time() - t0
+    _save_scan(res, scan, bk)
     B = spec["bsrem"]
     _status(res, state="running", step="bsrem")
     x, info = cp.bsrem(
@@ -102,6 +109,7 @@ def run(job, device="auto"):
         q = dict(scan.qc, seed=seed, simulate_s=time.time() - ts)
         q.pop("tof_sign", None)
         qc["realisations"].append(q)
+        _save_scan(res, scan, setup.system.bk, f"scan__r{r}")
         for rs in spec["reconstruction"]:
             _status(res, state="running", step=f"recon {rs['tag']} r{r}")
             tr = time.time()
