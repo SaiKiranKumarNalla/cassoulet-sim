@@ -31,7 +31,7 @@ acquisition, reconstructs the image as the clinic would, and measures the error 
 |---|---|---|
 | **1. NEMA micro-sphere phantom** | NEMA IEC body phantom with micro-sphere insert ([10.1186/s40658-022-00496-6](https://doi.org/10.1186/s40658-022-00496-6)), 4 contrasts, compared with measurement and GE's DUETTO | Recovery curves follow the measurement and DUETTO for 6–13 mm spheres ([details](docs/source/evidence/r8_nema_duetto.md)) |
 | **2. 36-cube phantom, two hospitals** | 3D-printed phantom, 36 inserts (designs: Nalla et al., medRxiv [2025.05.30.25328639](https://doi.org/10.1101/2025.05.30.25328639); Nalla SKK et al., EJNMMI Physics, submitted 2026), 20 measured volumes, Toulouse and Haifa, GE Discovery MI and Omni Legend | Recovery bias −2.2 to −2.9 %; 377 of 576 comparisons statistically equivalent at ±10 % ([details](docs/source/evidence/two_facility.md)) |
-| **Anatomy** | CT-derived abdomen with 11 lesions | Organ recovery 0.95–1.01 against the assigned truth ([details](docs/source/evidence/abdominal.md)) |
+| **Anatomy** | CT-derived abdomen with 11 lesions, from the ColonVessels 2026 dataset ([10.5281/zenodo.17407158](https://doi.org/10.5281/zenodo.17407158); [10.1038/s41597-026-07303-2](https://doi.org/10.1038/s41597-026-07303-2)); attenuation from a simulated CT | Organ recovery 0.95–1.01 against the assigned truth ([details](docs/source/evidence/abdominal.md)) |
 | **Reproducibility** | Re-run of an archived validation scan | Identical counts (SHA-256) and image ([details](docs/source/evidence/reproduction.md)) |
 
 **Phantom inputs.** The activity map, geometry and CT-derived attenuation map for both validation phantoms are
@@ -46,6 +46,7 @@ attached to the [v0.2.0 release](https://github.com/SaiKiranKumarNalla/cassoulet
 |---|---|
 | Scanner model | GE Discovery MI 5-ring: 24,480 crystals, 25 cm axial, time-of-flight 385 ps · GE Omni Legend 32: 38,016 crystals, 32 cm axial, modelled without time-of-flight · Siemens Biograph Vision Quadra: 243,200 crystals, 106 cm axial, 228 ps (provisional) |
 | Physics | positron range, photon non-collinearity, depth of interaction, attenuation, scatter, randoms, Poisson noise |
+| CT | GE Discovery MI-like CT simulator: 120 kVp polychromatic fan beam, noise from tube current, FBP; gives the attenuation map and a CT for PET/CT fusion ([CT simulation](docs/source/ct_simulation.md)) |
 | Counts | taken from the real acquisition (e.g. 207 million prompts for one validation frame) |
 | Image | 256 × 256 × 89 voxels from 3 million sampled detector pairs |
 | Time | 63 s simulation + 4 min reconstruction on one NVIDIA T4 · quickstart 135 s |

@@ -24,6 +24,7 @@ cli
 customize
 data_model
 scanners
+ct_simulation
 ```
 
 ```{toctree}

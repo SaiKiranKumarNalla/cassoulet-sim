@@ -1,9 +1,9 @@
 # Proof of concept: anatomical abdominal phantom
 
-**Object.** A CT-derived abdominal phantom built from ColonVessels case `pat_016` (CC BY 4.0) with TotalSegmentator
+**Object.** A CT-derived abdominal phantom built from case `pat_016` of the ColonVessels 2026 ([10.5281/zenodo.17407158](https://doi.org/10.5281/zenodo.17407158); data descriptor: *A Dataset of Abdominal CT with Artery and Vein Segmentations for Colorectal Cancer Surgical Planning*, Scientific Data 2026, [10.1038/s41597-026-07303-2](https://doi.org/10.1038/s41597-026-07303-2)), CC BY 4.0, with TotalSegmentator
 organ labels and refined musculature. Organ FDG activity was assigned per label, and 11 lesions (6–22 mm, liver,
-lung, nodes; solid, necrotic, spiculated, matted and infiltrative) were inserted. A synthetic CT of the same phantom
-gives the attenuation map. Multi-bed static PET on the DMI 5R model.
+lung, nodes; solid, necrotic, spiculated, matted and infiltrative) were inserted. A synthetic CT of the same phantom, simulated with the
+CASSOULET CT module ([CT simulation](../ct_simulation.md)), gives the attenuation map. Multi-bed static PET on the DMI 5R model.
 
 ![Coronal plane through liver and kidneys (lesion run, radiological orientation): assigned truth and the three reconstructions on one grey scale.](../_static/evidence/abdominal/abdominal_coronal.png)
 
