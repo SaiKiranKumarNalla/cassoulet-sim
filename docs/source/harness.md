@@ -5,6 +5,16 @@ loop. The harness owns the task, the tools, the limits and the verdict; the agen
 
 ![harness_flow](_static/assets/harness_flow.svg)
 
+## Two study loops
+
+| | Phantom loop | Pre-clinical loop |
+|---|---|---|
+| **You give** | A reference paper or scanner, design sketches, or a reference physical scan | An anonymised patient scan (PET/CT) |
+| **Pipeline** | Geometry modelling (CAD, inserts, materials) → activity and attenuation maps → scanner model → simulation → reconstruction → metrics against the design and the reference scan | TotalSegmentator organ segmentation → PET organ activity corrections → attenuation from CT or simulated CT → lesion insertion → simulation → reconstruction → metrics against the assigned truth |
+| **Output** | End-to-end phantom study, from geometry to final reconstructions | Anatomical ground-truth study on a realistic patient |
+| **Task kinds** | `replication`, `phantom` | `patient` |
+| **Agents** | Geometry modelling needs the strongest models (Claude Opus, Gemini and similar); fixed replication runs on any agent | Runs on any agent, including locally hosted models (Ollama), because the steps are fixed tools rather than open-ended modelling |
+
 Tasks declare a `tier` and, for demanding tasks, `allowed_agents`. Tier 1 (fixed replication) is open to any
 agent, including free and local models. Tier 3 (CAD modelling of phantom geometry) is restricted to the strongest
 models; the harness refuses any other agent before the sandbox is built.

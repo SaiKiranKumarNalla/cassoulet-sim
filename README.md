@@ -118,6 +118,13 @@ on a GPU and writes a report. The harness then checks its numbers against answer
 failures back for a retry, and has a second model grade the report. No human is involved, and every step is
 recorded.
 
+**Two loops.**
+- **Phantom loop:** give a reference paper or scanner, design sketches or a reference physical scan; the pipeline
+  runs end to end from geometry to final reconstructions. Geometry modelling needs the strongest models
+  (Claude Opus, Gemini and similar).
+- **Pre-clinical loop:** give an anonymised patient scan; it runs TotalSegmentator, PET organ corrections,
+  lesion insertion, simulation and reconstruction. It runs on any agent, including locally hosted models.
+
 <p align="center"><img src="docs/source/_static/assets/harness_flow.svg" width="100%" alt="Harness: study brief, AI agent with one tool, hidden checks with retry, blinded LLM judge, verified or stopped"></p>
 
 **Result.** The task was to reproduce an archived validation scan, given only its inputs and the documentation.
