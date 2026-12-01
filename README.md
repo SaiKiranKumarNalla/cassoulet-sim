@@ -149,7 +149,8 @@ Limits on GPU submissions, cost, wall time, turns and tokens are enforced by the
 
 **First result: phantom replication.** The entry-level phantom task gives the agent the geometry of the 36-cube
 phantom and asks it to reproduce an archived validation scan from its inputs and the documentation alone. (The full
-phantom loop starts one step earlier, from the paper or the reference scan.)
+phantom loop starts one step earlier, from the paper or the reference scan.) These runs used an earlier, guided harness that listed
+the workflow steps; agents now get only the tool and the docs, and the benchmark is being re-run that way.
 Three agents from three providers each produced the identical result:
 
 | Agent | Result | Cost | Judge score |
