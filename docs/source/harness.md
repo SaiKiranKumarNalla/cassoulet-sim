@@ -1,5 +1,9 @@
 # CASSOULET study harness with sandbox
 
+> **Status: under benchmarking.** The harness and the phantom replication benchmark (below) are released. The
+> paper-based phantom study and the pre-clinical study are being benchmarked with repeated runs per agent; results
+> and statistics (pass rate with confidence interval, spread across runs) will be added when complete.
+
 `harness/` runs a simulation study end to end with an autonomous coding agent and grades it without a human in the
 loop. The harness owns the task, the tools, the limits and the verdict; the agent is interchangeable.
 

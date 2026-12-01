@@ -122,6 +122,10 @@ More scripts: [examples](examples/README.md).
 
 ## CASSOULET study harness with sandbox: AI agents run complete studies
 
+> **Status: under benchmarking.** The harness and the phantom replication benchmark (below) are released. The
+> paper-based phantom study and the pre-clinical study are being benchmarked with repeated runs per agent; results
+> and statistics (pass rate with confidence interval, spread across runs) will be added when complete.
+
 You give an AI coding agent a study brief. It works out the settings from the documentation, runs the simulator
 on a GPU and writes a report. The harness then checks its numbers against answers the agent never sees, sends
 failures back for a retry, and has a second model grade the report blind. No human is involved, every step is
