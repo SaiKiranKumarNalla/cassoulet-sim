@@ -3,21 +3,61 @@
 `harness/` runs a simulation study end to end with an autonomous coding agent and grades it without a human in the
 loop. The harness owns the task, the tools, the limits and the verdict; the agent is interchangeable.
 
-![harness_flow](_static/assets/harness_flow.svg)
+## Two harnesses
 
-## Two study loops
+The harness has two loops. Both run inside the same sandbox and are graded the same way; they differ in what you
+give and in which agents can do the work.
 
-| | Phantom loop | Pre-clinical loop |
-|---|---|---|
-| **You give** | A reference paper or scanner, design sketches, or a reference physical scan | An anonymised patient scan (PET/CT) |
-| **Pipeline** | Geometry modelling (CAD, inserts, materials) → activity and attenuation maps → scanner model → simulation → reconstruction → metrics against the design and the reference scan | TotalSegmentator organ segmentation → PET organ activity corrections → attenuation from CT or simulated CT → lesion insertion → simulation → reconstruction → metrics against the assigned truth |
-| **Output** | End-to-end phantom study, from geometry to final reconstructions | Anatomical ground-truth study on a realistic patient |
-| **Task kinds** | `replication`, `phantom` | `patient` |
-| **Agents** | Geometry modelling needs the strongest models (Claude Opus, Gemini and similar); fixed replication runs on any agent | Runs on any agent, including locally hosted models (Ollama), because the steps are fixed tools rather than open-ended modelling |
+![Two harness loops inside one sandbox](_static/assets/harness_loops.svg)
 
-Tasks declare a `tier` and, for demanding tasks, `allowed_agents`. Tier 1 (fixed replication) is open to any
-agent, including free and local models. Tier 3 (CAD modelling of phantom geometry) is restricted to the strongest
-models; the harness refuses any other agent before the sandbox is built.
+### Phantom harness
+
+**You give** one of: a reference paper describing a phantom, a scanner with design sketches, or a reference physical
+scan of the phantom.
+
+**The agent runs the study end to end:** phantom geometry (CAD of the body, inserts and materials) → activity and
+attenuation (μ or CT) maps → scanner model and acquisition (counts, duration, frames) → simulation →
+reconstruction → metrics (recovery, noise, contrast) → `REPORT.md`.
+
+**Checked against** the intended design (recomputed metrics) and, when a reference scan is given, the measured
+image.
+
+**Agents.** Geometry modelling is open-ended and needs the strongest models: Claude Opus, GPT Astra, Gemini Neon.
+The entry-level task, `replication`, gives the geometry and archived inputs and asks for an exact reproduction; it
+runs on any agent and is the benchmark below.
+
+### Pre-clinical harness
+
+**You give** an anonymised patient PET/CT and a lesion brief (number, sites, size, uptake).
+
+**The agent runs fixed tools:** TotalSegmentator organ segmentation → PET organ corrections (organ activity from the
+measured PET, synthetic or excluded structures handled) → attenuation from the CT on the PET grid, or a simulated CT
+([CT simulation](ct_simulation.md)) → lesion insertion with known uptake → simulation → reconstruction → organ and
+lesion metrics → `REPORT.md`.
+
+**Checked against** the assigned organ activities, lesion placement and recomputed metrics.
+
+**Agents.** Any agent, including locally hosted models (Ollama): every step is a fixed tool, so no open-ended
+modelling is needed. Patient data stay on the local machine and never enter the repository.
+
+### Task tiers
+
+Tasks declare a `tier` and, for demanding tasks, `allowed_agents`; the harness refuses any other agent before the
+sandbox is built.
+
+| Tier | Task | Loop | Agents |
+|---|---|---|---|
+| 1 | `replication`: reproduce an archived scan from given geometry and inputs | Phantom | Any, including free and local models |
+| 2 | `patient`: build a pre-clinical study from an anonymised scan | Pre-clinical | Any, including local models |
+| 3 | `phantom`: model the geometry from a paper, sketches or a reference scan, then run the study | Phantom | Strongest models only (Claude Opus, GPT Astra, Gemini Neon) |
+
+## The sandbox
+
+Each run gets a fresh workspace. The agent can read the brief, the read-only inputs and the docs, and can reach the
+simulator and GPU only through `cph`. On macOS the agent process runs under an operating-system read barrier
+(`sandbox-exec`) that denies other runs, hidden references and task definitions. Gate **H6** also scans every
+recorded tool call for paths outside the workspace, so a leak fails the run even where the barrier is unavailable.
+The barrier was added after an agent copied answers from another run (see the benchmark below).
 
 | Part | Owner |
 |---|---|
@@ -31,7 +71,8 @@ models; the harness refuses any other agent before the sandbox is built.
 
 ## Agents
 
-`--agent vibe[:model]`, `claude[:model]`, `opencode:<provider/model>` (including free and local Ollama models).
+`--agent vibe[:model]`, `claude[:model]`, `opencode:<provider/model>`. OpenCode reaches OpenAI (GPT Astra), Google
+(Gemini Neon), free models and local Ollama models.
 Each gets the same prompt, tools and limits.
 
 ## GPU
@@ -43,8 +84,8 @@ Each gets the same prompt, tools and limits.
 | Kind | What the agent must do | Hidden truth |
 |---|---|---|
 | `replication` | recover archived settings from inputs and docs, reproduce the scan | counts SHA-256, β_eff, archived image and VOIs |
-| `phantom` | turn a prose brief into a phantom and acquisition, run, report | intended design, recomputed metrics |
-| `patient` | build activity and μ maps from a segmented case, insert lesions, run, report | assigned activities, lesion placement, recomputed metrics |
+| `phantom` | model the phantom from a reference paper, sketches or a reference physical scan; set up the acquisition, run, report | intended design, recomputed metrics, reference scan when given |
+| `patient` | from an anonymised PET/CT: TotalSegmentator, PET organ corrections, μ from CT, lesion insertion, run, report | assigned activities, lesion placement, recomputed metrics |
 
 ## Record
 
@@ -88,4 +129,4 @@ The Mistral run predates the token-budget gate (H5), hence 11 gates. Judge score
 
 **Scope.** This is one fixed-setting task. It shows that the harness grades agents reproducibly and that the
 package documentation is sufficient for an agent to recover validated settings unaided. It does not show that
-agents can design studies or choose β; those are the phantom and patient task kinds.
+agents can design phantoms or patient studies; those are the tier 3 `phantom` and tier 2 `patient` tasks.

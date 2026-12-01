@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect width="1000" height="470" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c8553d"/>
+    </marker>
+  </defs>
+
+  <!-- sandbox frame -->
+  <rect x="190" y="18" width="560" height="384" rx="8" fill="none" stroke="#2f6690" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="204" y="38" font-size="12" font-weight="700" fill="#2f6690">SANDBOX</text>
+  <text x="276" y="38" font-size="11" fill="#6b7785">OS read barrier · read-only inputs · one tool (cph) to the simulator and GPU · budget limits</text>
+
+  <!-- ===== Phantom loop ===== -->
+  <rect x="16" y="60" width="160" height="140" rx="6" fill="#f5f7f9" stroke="#d5dbe1"/>
+  <text x="28" y="84" font-size="14" font-weight="700" fill="#1f2933">Phantom loop</text>
+  <text x="28" y="106" font-size="11.5" fill="#1f2933">You give:</text>
+  <text x="28" y="124" font-size="11.5" fill="#1f2933">· reference paper</text>
+  <text x="28" y="141" font-size="11.5" fill="#1f2933">· or scanner + sketches</text>
+  <text x="28" y="158" font-size="11.5" fill="#1f2933">· or a reference</text>
+  <text x="28" y="174" font-size="11.5" fill="#1f2933">  physical scan</text>
+  <line x1="178" y1="130" x2="206" y2="130" stroke="#1f2933" stroke-width="1.4" marker-end="url(#a)"/>
+
+  <rect x="210" y="60" width="520" height="140" rx="6" fill="#ffffff" stroke="#d5dbe1"/>
+  <text x="224" y="84" font-size="12.5" font-weight="700" fill="#1f2933">AI agent builds the phantom study end to end</text>
+  <g font-size="11" fill="#1f2933">
+    <rect x="224" y="98" width="92" height="44" rx="4" fill="#eef3f8" stroke="#c9d6e3"/>
+    <text x="232" y="116">geometry</text><text x="232" y="132">(CAD, inserts)</text>
+    <rect x="326" y="98" width="92" height="44" rx="4" fill="#eef3f8" stroke="#c9d6e3"/>
+    <text x="334" y="116">activity +</text><text x="334" y="132">μ / CT maps</text>
+    <rect x="428" y="98" width="92" height="44" rx="4" fill="#eef3f8" stroke="#c9d6e3"/>
+    <text x="436" y="116">scanner +</text><text x="436" y="132">acquisition</text>
+    <rect x="530" y="98" width="88" height="44" rx="4" fill="#eef3f8" stroke="#c9d6e3"/>
+    <text x="538" y="116">simulate +</text><text x="538" y="132">reconstruct</text>
+    <rect x="628" y="98" width="90" height="44" rx="4" fill="#eef3f8" stroke="#c9d6e3"/>
+    <text x="636" y="116">metrics +</text><text x="636" y="132">REPORT.md</text>
+  </g>
+  <text x="224" y="168" font-size="11" fill="#6b7785">Agents: strongest models for geometry modelling (Claude Opus, GPT Astra, Gemini Neon)</text>
+  <text x="224" y="186" font-size="11" fill="#6b7785">Fixed replication from given geometry: any agent</text>
+
+  <!-- ===== Pre-clinical loop ===== -->
+  <rect x="16" y="220" width="160" height="140" rx="6" fill="#f5f7f9" stroke="#d5dbe1"/>
+  <text x="28" y="244" font-size="14" font-weight="700" fill="#1f2933">Pre-clinical loop</text>
+  <text x="28" y="266" font-size="11.5" fill="#1f2933">You give:</text>
+  <text x="28" y="284" font-size="11.5" fill="#1f2933">· an anonymised</text>
+  <text x="28" y="300" font-size="11.5" fill="#1f2933">  patient PET/CT</text>
+  <text x="28" y="318" font-size="11.5" fill="#1f2933">· lesion brief</text>
+  <line x1="178" y1="290" x2="206" y2="290" stroke="#1f2933" stroke-width="1.4" marker-end="url(#a)"/>
+
+  <rect x="210" y="220" width="520" height="140" rx="6" fill="#ffffff" stroke="#d5dbe1"/>
+  <text x="224" y="244" font-size="12.5" font-weight="700" fill="#1f2933">AI agent runs the patient study with fixed tools</text>
+  <g font-size="11" fill="#1f2933">
+    <rect x="224" y="258" width="92" height="44" rx="4" fill="#eef6ef" stroke="#c6dcc9"/>
+    <text x="232" y="276">TotalSeg-</text><text x="232" y="292">mentator</text>
+    <rect x="326" y="258" width="92" height="44" rx="4" fill="#eef6ef" stroke="#c6dcc9"/>
+    <text x="334" y="276">PET organ</text><text x="334" y="292">corrections</text>
+    <rect x="428" y="258" width="92" height="44" rx="4" fill="#eef6ef" stroke="#c6dcc9"/>
+    <text x="436" y="276">μ from CT,</text><text x="436" y="292">lesions</text>
+    <rect x="530" y="258" width="88" height="44" rx="4" fill="#eef6ef" stroke="#c6dcc9"/>
+    <text x="538" y="276">simulate +</text><text x="538" y="292">reconstruct</text>
+    <rect x="628" y="258" width="90" height="44" rx="4" fill="#eef6ef" stroke="#c6dcc9"/>
+    <text x="636" y="276">metrics +</text><text x="636" y="292">REPORT.md</text>
+  </g>
+  <text x="224" y="328" font-size="11" fill="#6b7785">Agents: any, including locally hosted models (Ollama): the steps are fixed tools</text>
+  <text x="224" y="346" font-size="11" fill="#6b7785">Patient data stay local; nothing enters the repository</text>
+
+  <!-- ===== shared verification ===== -->
+  <line x1="732" y1="130" x2="784" y2="200" stroke="#1f2933" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="732" y1="290" x2="784" y2="222" stroke="#1f2933" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="786" y="150" width="198" height="120" rx="6" fill="#f5f7f9" stroke="#d5dbe1"/>
+  <text x="798" y="174" font-size="13" font-weight="700" fill="#1f2933">Harness verifies</text>
+  <text x="798" y="196" font-size="11.5" fill="#1f2933">1. gates vs hidden truth,</text>
+  <text x="798" y="212" font-size="11.5" fill="#1f2933">   from raw GPU outputs</text>
+  <text x="798" y="232" font-size="11.5" fill="#1f2933">2. blinded LLM judge</text>
+  <text x="798" y="252" font-size="11.5" fill="#1f2933">→ verified or stopped</text>
+  <path d="M884,272 C884,450 470,450 470,406" fill="none" stroke="#c8553d" stroke-width="1.4" marker-end="url(#r)"/>
+  <text x="560" y="438" font-size="11" fill="#c8553d">failed gate (id and name only) → retry, up to N attempts</text>
+</svg>

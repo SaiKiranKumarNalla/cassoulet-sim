@@ -2,7 +2,7 @@
 
 <h1 align="center">CASSOULET PET</h1>
 
-<p align="center"><b>Realistic PET scans with a known right answer, validated against real scanners at two hospitals.</b></p>
+<p align="center"><b>Realistic PET scans with a known right answer, from phantoms and from real patient anatomy, validated against real scanners at two hospitals.<br>AI agents run complete phantom and pre-clinical studies inside a sandboxed, self-checking harness.</b></p>
 
 <p align="center">
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue" alt="Apache 2.0"></a>
@@ -18,12 +18,21 @@
 A PET image never tells you the true amount of tracer in a tumour, so methods that measure, denoise or segment PET
 images cannot be checked on patients alone. They need scans where the truth is known.
 
-Phantom scans are slow and expensive. Monte Carlo simulation is accurate but takes hours to days per scan, too slow
+Phantom scans are slow and expensive, and a phantom is not a patient. Monte Carlo simulation is accurate but takes hours to days per scan, too slow
 for the hundreds of scenarios a study or a training set needs.
 
 **CASSOULET** (**C**ompositional **A**natomical **S**patial **S**ynthesizer for gr**OU**nd-truth **LE**sion Expor**T**) produces scans that look like those of a specific clinical scanner, with the truth known exactly,
-in minutes on one GPU. You describe the object (a phantom, or a patient anatomy with lesions); it simulates the
-acquisition, reconstructs the image as the clinic would, and measures the error against the truth.
+in minutes on one GPU. It works on two kinds of object:
+
+- **Phantoms:** from a reference paper, a scanner and design sketches, or a reference physical scan, CASSOULET builds
+  the geometry, activity and attenuation maps and simulates the scan.
+- **Patients (pre-clinical):** from an anonymised clinical PET/CT, it segments the organs with TotalSegmentator,
+  assigns organ activity from the measured PET, derives attenuation from the CT, inserts lesions with known
+  uptake, and simulates the scan.
+
+Either way it simulates the acquisition, reconstructs the image as the clinic would, and measures the error against
+the truth. The **CASSOULET study harness with sandbox** lets AI agents run both kinds of study end to end, checked
+automatically against answers they never see.
 
 ## Evidence
 
@@ -115,19 +124,28 @@ More scripts: [examples](examples/README.md).
 
 You give an AI coding agent a study brief. It works out the settings from the documentation, runs the simulator
 on a GPU and writes a report. The harness then checks its numbers against answers the agent never sees, sends
-failures back for a retry, and has a second model grade the report. No human is involved, and every step is
-recorded.
+failures back for a retry, and has a second model grade the report blind. No human is involved, every step is
+recorded, and the agent works inside a sandbox it cannot read out of.
 
-**Two loops.**
-- **Phantom loop:** give a reference paper or scanner, design sketches or a reference physical scan; the pipeline
-  runs end to end from geometry to final reconstructions. Geometry modelling needs the strongest models
-  (Claude Opus, Gemini and similar).
-- **Pre-clinical loop:** give an anonymised patient scan; it runs TotalSegmentator, PET organ corrections,
-  lesion insertion, simulation and reconstruction. It runs on any agent, including locally hosted models.
+There are two harnesses, one per kind of study:
 
-<p align="center"><img src="docs/source/_static/assets/harness_flow.svg" width="100%" alt="Harness: study brief, AI agent with one tool, hidden checks with retry, blinded LLM judge, verified or stopped"></p>
+| | Phantom harness | Pre-clinical harness |
+|---|---|---|
+| **You give** | A reference paper, or a scanner with design sketches, or a reference physical scan | An anonymised patient PET/CT and a lesion brief |
+| **The agent does** | Models the phantom geometry (CAD, inserts, materials), builds activity and attenuation maps, sets up the scanner and acquisition, simulates, reconstructs, measures, reports | Runs TotalSegmentator, applies PET organ corrections, builds attenuation from the CT, inserts lesions, simulates, reconstructs, measures, reports |
+| **Checked against** | The intended design and, when given, the reference scan | The assigned organ activities and lesion truth |
+| **Agents** | Geometry modelling needs the strongest models: Claude Opus, GPT Astra, Gemini Neon | Any agent, including locally hosted models (Ollama): every step is a fixed tool |
 
-**Result.** The task was to reproduce an archived validation scan, given only its inputs and the documentation.
+<p align="center"><img src="docs/source/_static/assets/harness_loops.svg" width="100%" alt="Two harness loops inside one sandbox: phantom loop (paper, sketches or reference scan to geometry, maps, scanner, simulation, reconstruction, report) and pre-clinical loop (anonymised patient scan to TotalSegmentator, PET organ corrections, attenuation and lesions, simulation, reconstruction, report); both are verified by hidden gates and a blinded LLM judge, with retries on failure"></p>
+
+**The sandbox.** Each agent gets a fresh workspace with read-only inputs and docs, and one tool (`cph`) as its
+only path to the simulator and GPU. An operating-system read barrier (macOS `sandbox-exec`) blocks other runs,
+hidden references and task definitions, and gate H6 flags any tool call that reaches outside the workspace.
+Limits on GPU submissions, cost, wall time, turns and tokens are enforced by the harness, not the agent.
+
+**First result: phantom replication.** The entry-level phantom task gives the agent the geometry of the 36-cube
+phantom and asks it to reproduce an archived validation scan from its inputs and the documentation alone. (The full
+phantom loop starts one step earlier, from the paper or the reference scan.)
 Three agents from three providers each produced the identical result:
 
 | Agent | Result | Cost | Judge score |
