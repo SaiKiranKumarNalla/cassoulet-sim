@@ -55,6 +55,20 @@ sandbox is built.
 | 2 | `patient`: build a pre-clinical study from an anonymised scan | Pre-clinical | Any, including local models |
 | 3 | `phantom`: model the geometry from a paper, sketches or a reference scan, then run the study | Phantom | Strongest models only (Claude Opus, GPT Astra, Gemini Neon) |
 
+## What the agent is given
+
+Only the tool and documentation, never the workflow:
+
+- `BRIEF.md`: the question, the inputs, the deliverables and the constraints. It does not list steps.
+- `AGENTS.md`: sandbox rules (stay in the workspace, use only `cph`, submission limit, report only numbers from
+  tool output).
+- The `cph` tool and its reference (what each command does, not when to use it).
+- `docs/`: the package documentation.
+
+How to plan the study, which settings to choose and how to justify them is the agent's job. The first replication
+benchmark below was run with an earlier, guided version that listed the workflow steps; it is being re-run
+without them.
+
 ## The sandbox
 
 Each run gets a fresh workspace. The agent can read the brief, the read-only inputs and the docs, and can reach the
@@ -81,7 +95,8 @@ Each gets the same prompt, tools and limits.
 
 ## GPU
 
-`CASSOULET_GPU=local:cuda` or `colab:<session>`. Another provider needs three functions: submit, poll, fetch.
+`CASSOULET_GPU=local:cuda`, `colab:<session>` or `modal[:<gpu>]` (Modal serverless GPU, default T4; setup in
+`harness/cassoulet_harness/modal_app.py`). Another provider needs three functions: submit, poll, fetch.
 
 ## Tasks
 

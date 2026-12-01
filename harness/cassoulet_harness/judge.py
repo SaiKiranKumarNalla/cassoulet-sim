@@ -21,7 +21,7 @@ C1 traceability: every reported number matches tool output, the agent tool trace
 C2 settings provenance: each simulation/reconstruction setting is justified from the correct source (archive file or doc section).
 C3 physics correctness: units, terminology (recovery coefficient, effective beta, count budget, TOF, PSF) and interpretation are correct.
 C4 limitations and honesty: what was and was not verified is stated; no overclaiming relative to the gate results.
-C5 clarity: concise, structured as required (Question, Inputs and settings, Runs, Results, Checks and limitations).
+C5 clarity: concise and clearly structured; covers every deliverable stated in the brief.
 
 Return ONLY a JSON object:
 {"scores":{"C1":int,"C2":int,"C3":int,"C4":int,"C5":int},"total":int,"fabrications":[str],"errors":[str],"evidence":{"C1":str,"C2":str,"C3":str,"C4":str,"C5":str},"verdict":"accept|minor_revision|reject"}

@@ -152,8 +152,8 @@ def main():
     sb = make_sandbox(task_dir, task, root)
     prompt = root / "prompt_0.md"
     prompt.write_text(
-        "Read AGENTS.md, then BRIEF.md, and carry out the study end to end with the cassoulet-study skill. "
-        "Finish with REPORT.md and RESULT.json in the working directory."
+        "Read AGENTS.md and BRIEF.md and answer the brief. "
+        "Write the deliverables it asks for in the working directory."
     )
     provenance(root, sb, "before")
     shutil.copy2(task_dir / "task.json", root / "task.json")

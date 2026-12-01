@@ -4,6 +4,7 @@ Selected with the environment variable CASSOULET_GPU:
   local[:device]          this machine (device: auto, cuda, torch-cuda, ...)
   colab:<session>         a running Google Colab session via the `colab` CLI (COLAB_BIN, COLAB_PYTHON,
                           COLAB_CUDA_PATH override the defaults)
+  modal[:<gpu>]           Modal serverless GPU (default T4); deploy modal_app.py first
 Any other GPU service can be added by implementing submit / poll / fetch.
 """
 
@@ -140,6 +141,50 @@ print('launched')
         return Path(job) / "results"
 
 
+class ModalBackend:
+    """Modal serverless GPU. Deploy ``modal_app.py`` once; hidden references live in the ``cassoulet-refs``
+    volume under CPH_MODAL_REF (default ``abs36_dmi_F1/ref``)."""
+
+    def __init__(self, gpu="T4"):
+        import modal
+
+        fn = modal.Function.from_name("cassoulet-harness", "run_job")
+        self.fn = fn.with_options(gpu=gpu) if gpu and gpu != "T4" else fn
+        self.ref = os.environ.get("CPH_MODAL_REF", "abs36_dmi_F1/ref")
+
+    def submit(self, job):
+        job = Path(job)
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w") as t:
+            t.add(job / "spec.json", arcname="spec.json")
+            if (job / "inputs.npz").exists():
+                t.add(job / "inputs.npz", arcname="inputs.npz")
+        call = self.fn.spawn(_code_tar(), buf.getvalue(), self.ref)
+        return dict(backend="modal", call_id=call.object_id)
+
+    def _call(self, handle):
+        import modal
+
+        return modal.FunctionCall.from_id(handle["call_id"])
+
+    def poll(self, job, handle):
+        try:
+            blob = self._call(handle).get(timeout=0)
+        except TimeoutError:
+            return dict(state="running")
+        except Exception as e:  # the Modal function itself failed
+            return dict(state="failed", error=str(e)[-1500:])
+        with tarfile.open(fileobj=io.BytesIO(blob)) as t:
+            t.extractall(job, filter="data")
+        f = Path(job) / "results/status.json"
+        return json.loads(f.read_text()) if f.exists() else dict(state="failed", error="no status.json")
+
+    def fetch(self, job, handle):
+        if not (Path(job) / "results/status.json").exists():
+            self.poll(job, handle)
+        return Path(job) / "results"
+
+
 def get_backend():
     spec = os.environ.get("CASSOULET_GPU", "local:auto")
     kind, _, arg = spec.partition(":")
@@ -149,4 +194,6 @@ def get_backend():
         if not arg:
             raise ValueError("CASSOULET_GPU=colab:<session>")
         return ColabBackend(arg)
+    if kind == "modal":
+        return ModalBackend(arg or "T4")
     raise ValueError(f"unknown GPU backend {spec!r}")
