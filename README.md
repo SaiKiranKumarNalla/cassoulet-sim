@@ -39,7 +39,7 @@ automatically against answers they never see.
 | | Study | Result |
 |---|---|---|
 | **1. NEMA micro-sphere phantom** | NEMA IEC body phantom with micro-sphere insert ([10.1186/s40658-022-00496-6](https://doi.org/10.1186/s40658-022-00496-6)), 4 contrasts, compared with measurement and GE's DUETTO | Recovery curves follow the measurement and DUETTO for 6–13 mm spheres ([details](docs/source/evidence/r8_nema_duetto.md)) |
-| **2. 36-cube phantom, two hospitals** | 3D-printed phantom, 36 inserts (designs: Nalla et al., medRxiv [2025.05.30.25328639](https://doi.org/10.1101/2025.05.30.25328639); Nalla SKK et al., EJNMMI Physics, submitted 2026), 20 measured volumes, Toulouse and Haifa, GE Discovery MI and Omni Legend | Recovery bias −2.2 to −2.9 %; 377 of 576 comparisons statistically equivalent at ±10 % ([details](docs/source/evidence/two_facility.md)) |
+| **2. 36-cube phantom, two hospitals** | 3D-printed phantom, 36 inserts (designs: Nalla et al., medRxiv [2025.05.30.25328639](https://doi.org/10.1101/2025.05.30.25328639); Nalla SKK et al., manuscript 2026), 20 measured volumes, Toulouse and Haifa, GE Discovery MI and Omni Legend | Recovery bias −2.2 to −2.9 %; 377 of 576 comparisons statistically equivalent at ±10 % ([details](docs/source/evidence/two_facility.md)) |
 | **Anatomy** | CT-derived abdomen with 11 lesions, from the ColonVessels 2026 dataset ([10.5281/zenodo.17407158](https://doi.org/10.5281/zenodo.17407158); [10.1038/s41597-026-07303-2](https://doi.org/10.1038/s41597-026-07303-2)); attenuation from a simulated CT | Organ recovery 0.95–1.01 against the assigned truth ([details](docs/source/evidence/abdominal.md)) |
 | **Reproducibility** | Re-run of an archived validation scan | Identical counts (SHA-256) and image ([details](docs/source/evidence/reproduction.md)) |
 
@@ -177,5 +177,6 @@ own scale and do not correspond to a vendor β.
 
 ## Citation
 
-Nalla SKK et al. Cassoulet Sim 3D against measured images of a 3D-printed porous phantom at two facilities.
-*EJNMMI Physics*, submitted 2026.
+Nalla SKK, Maronnier Q, Palchan-Hazan T, Caselles O, Kennedy JA. Retrospective benchmarking of a physics-based PET simulator against two-facility measurements of a porous 3D-printed phantom. Manuscript, 2026.
+
+Phantom designs: Nalla SKK et al. *medRxiv* 2025. [10.1101/2025.05.30.25328639](https://doi.org/10.1101/2025.05.30.25328639)

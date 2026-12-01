@@ -1,7 +1,6 @@
 # 36-cube phantom: two-facility validation
 
-Nalla SKK et al., *Cassoulet Sim 3D against measured images of a 3D-printed porous phantom at two facilities*
-(EJNMMI Physics, submitted November 2026). Phantom designs and measured data: Nalla et al., medRxiv [2025.05.30.25328639](https://doi.org/10.1101/2025.05.30.25328639).
+Nalla SKK, Maronnier Q, Palchan-Hazan T, Caselles O, Kennedy JA, *Retrospective benchmarking of a physics-based PET simulator against two-facility measurements of a porous 3D-printed phantom* (manuscript, 2026). Phantom designs and measured data: Nalla et al., medRxiv [2025.05.30.25328639](https://doi.org/10.1101/2025.05.30.25328639).
 
 **Design.** A 3D-printed phantom with four layers of nine 40 mm inserts: solid fractions 50, 60 and 70 %, pore
 spacings 5, 7 and 10 mm and central targets of 0, 10, 15 and 20 mm (27 target-bearing designs, 9 controls). It was
