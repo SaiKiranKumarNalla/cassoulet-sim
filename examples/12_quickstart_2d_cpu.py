@@ -1,6 +1,8 @@
 """2D quickstart on a CPU (laptop or GitHub Codespaces, no GPU): IEC-like phantom, direct planes only.
 
-    python examples/12_quickstart_2d_cpu.py            # about 1-3 min on 4 CPU cores
+    python examples/12_quickstart_2d_cpu.py            # experimental: about 50 min on a 4-core Codespace
+
+The CPU path is correct but not yet optimised; use a GPU for real studies.
 """
 
 import time

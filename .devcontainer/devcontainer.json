@@ -1,7 +1,7 @@
 {
   "name": "cassoulet-pet (CPU)",
   "image": "mcr.microsoft.com/devcontainers/miniconda:3",
-  "postCreateCommand": "conda env create -q -f environment-cpu.yml && conda run -n cassoulet-pet-cpu pip install -q pytest matplotlib",
+  "postCreateCommand": "conda env create -q -f environment-cpu.yml && /opt/conda/envs/cassoulet-pet-cpu/bin/pip install -q pytest matplotlib",
   "customizations": {
     "vscode": {
       "settings": {

@@ -23,7 +23,8 @@ random-number generator).
 ## CPU only / GitHub Codespaces
 
 `conda env create -f environment-cpu.yml` installs the NumPy backend only; no GPU is needed. A CPU run of a 2D
-study or a small grid takes minutes.
+study or a small grid runs, but slowly: the 2D quickstart takes about 50 minutes on a 4-core
+Codespace. The CPU path is experimental and not yet optimised; use a GPU for real studies.
 
 The repository contains a `.devcontainer`, so in VS Code on GitHub: **Code → Codespaces → Create** builds the CPU
 environment automatically. Then, from the repository root:
