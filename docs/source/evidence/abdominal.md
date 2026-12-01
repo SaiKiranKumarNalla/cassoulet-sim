@@ -12,6 +12,32 @@ Coronal plane through liver and kidneys (lesion run, radiological orientation): 
 reconstructions on one grey scale.
 ```
 
+## The voxel phantom
+
+```{figure} ../_static/evidence/abdominal/anatomy.png
+:width: 85%
+
+Segmented anatomy used as the phantom: organs, vessels, bones and muscle.
+```
+
+```{figure} ../_static/evidence/abdominal/ct_segmentation.png
+:width: 80%
+
+Native CT and the organ segmentation at four levels.
+```
+
+```{figure} ../_static/evidence/abdominal/static_pet.png
+:width: 80%
+
+Static PET: assigned activity, OSEM and BSREM reconstructions.
+```
+
+```{figure} ../_static/evidence/abdominal/lesion_pet.png
+:width: 75%
+
+Lesion-centred PET: truth, OSEM and BSREM for the synthetic lesions.
+```
+
 ## Organ recovery (RCmean = reconstructed mean / assigned activity)
 
 | Organ | OSEM + 5 mm filter | BSREM β 150 | BSREM β 250 |

@@ -24,6 +24,26 @@ Layer-centre planes of the four layers: truth, then simulation and both faciliti
 water-normalised grey scale.
 ```
 
+## The phantom
+
+```{figure} ../_static/evidence/two_facility/scanner_setup.png
+:width: 60%
+
+The 3D-printed 36-insert phantom in the virtual Discovery MI 5-ring.
+```
+
+```{figure} ../_static/evidence/two_facility/phantom_design.png
+:width: 70%
+
+Insert design, four layers: porous cube and cylinder inserts with different fill fractions.
+```
+
+```{figure} ../_static/evidence/two_facility/cube_vs_cylinder_pet.png
+:width: 100%
+
+Simulated PET of the cube and cylinder inserts, all four layers (frame 1, BSREM β 40, shared scale).
+```
+
 ## Agreement (central-plane VOIs, 27 designs per facility)
 
 | | 5R (TOF) | 6R (non-TOF) |
