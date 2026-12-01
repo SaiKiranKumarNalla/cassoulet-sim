@@ -11,8 +11,8 @@ relative to the known activity.
 
 | Evidence | Result |
 |---|---|
-| [NEMA micro-spheres vs measurement and DUETTO](evidence/r8_nema_duetto.md) | RC curves for 3.95–12.43 mm spheres at SBR 2:1–8:1 track the measured DMI scans and GE's DUETTO simulator; both simulators over-recover at SBR 8:1, CASSOULET most at 5 mm |
-| [Two-facility porous phantom](evidence/two_facility.md) | 20 measured volumes, 2 sites, 2 scanners: RCmean bias −2.2 to −2.9 %, 377 / 576 design comparisons equivalent at ±10 % (TOST) |
+| 1. [NEMA micro-sphere phantom vs measurement and DUETTO](evidence/r8_nema_duetto.md) | RC curves for 3.95–12.43 mm spheres at SBR 2:1–8:1 track the measured DMI scans and GE's DUETTO simulator; both simulators over-recover at SBR 8:1, CASSOULET most at 5 mm |
+| 2. [36-cube phantom, two facilities](evidence/two_facility.md) | 20 measured volumes, 2 sites, 2 scanners: RCmean bias −2.2 to −2.9 %, 377 / 576 design comparisons equivalent at ±10 % (TOST) |
 | [Abdominal phantom, proof of concept](evidence/abdominal.md) | Organ RCmean 0.95–1.01 on a CT-derived anatomical phantom; recovery of 11 inserted lesions |
 | [Reproduction](evidence/reproduction.md) | The released package reproduces an archived validation scan bit for bit (counts SHA-256 identical) |
 
@@ -45,7 +45,7 @@ evidence/reproduction
 
 ```{toctree}
 :maxdepth: 1
-:caption: Study harness
+:caption: CASSOULET study harness with sandbox
 harness
 ```
 

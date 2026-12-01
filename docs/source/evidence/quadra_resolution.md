@@ -10,9 +10,7 @@ OSEM **without** a resolution model, 1 mm voxels; the iterate converges to the s
 blur (FWHM identical at 5, 10 and 20 iterations). FWHM from 1D profiles through the peak with linear interpolation
 (NEMA). Script: `scripts/quadra_nema_resolution.py`. Run: Colab T4, about 2 min.
 
-```{figure} ../_static/evidence/quadra/resolution.png
-:width: 100%
-```
+![resolution](../_static/evidence/quadra/resolution.png)
 
 | Position (axial, radial) | CASSOULET FWHM r / t / a (mm) | Measured, Prenosil 2022 | GATE digital twin, Pommranz 2025 |
 |---|---|---|---|

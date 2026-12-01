@@ -21,7 +21,7 @@ images cannot be checked on patients alone. They need scans where the truth is k
 Phantom scans are slow and expensive. Monte Carlo simulation is accurate but takes hours to days per scan, too slow
 for the hundreds of scenarios a study or a training set needs.
 
-**CASSOULET** produces scans that look like those of a specific clinical scanner, with the truth known exactly,
+**CASSOULET** (**C**ompositional **A**natomical **S**patial **S**ynthesizer for gr**OU**nd-truth **LE**sion Expor**T**) produces scans that look like those of a specific clinical scanner, with the truth known exactly,
 in minutes on one GPU. You describe the object (a phantom, or a patient anatomy with lesions); it simulates the
 acquisition, reconstructs the image as the clinic would, and measures the error against the truth.
 
@@ -29,10 +29,14 @@ acquisition, reconstructs the image as the clinic would, and measures the error 
 
 | | Study | Result |
 |---|---|---|
-| **Measured scans, two hospitals** | 3D-printed phantom, 36 inserts, 20 measured volumes, Toulouse and Haifa, GE Discovery MI and Omni Legend | Recovery bias −2.2 to −2.9 %; 377 of 576 comparisons statistically equivalent at ±10 % ([details](docs/source/evidence/two_facility.md)) |
-| **Vendor simulator** | NEMA micro-sphere phantom, 4 contrasts, compared with measurement and GE's DUETTO | Recovery curves follow the measurement and DUETTO for 6–13 mm spheres ([details](docs/source/evidence/r8_nema_duetto.md)) |
+| **1. NEMA micro-sphere phantom** | NEMA IEC body phantom with micro-sphere insert ([10.1186/s40658-022-00496-6](https://doi.org/10.1186/s40658-022-00496-6)), 4 contrasts, compared with measurement and GE's DUETTO | Recovery curves follow the measurement and DUETTO for 6–13 mm spheres ([details](docs/source/evidence/r8_nema_duetto.md)) |
+| **2. 36-cube phantom, two hospitals** | 3D-printed phantom, 36 inserts (designs: Nalla et al., medRxiv [2025.05.30.25328639](https://doi.org/10.1101/2025.05.30.25328639); Nalla SKK et al., EJNMMI Physics, submitted 2026), 20 measured volumes, Toulouse and Haifa, GE Discovery MI and Omni Legend | Recovery bias −2.2 to −2.9 %; 377 of 576 comparisons statistically equivalent at ±10 % ([details](docs/source/evidence/two_facility.md)) |
 | **Anatomy** | CT-derived abdomen with 11 lesions | Organ recovery 0.95–1.01 against the assigned truth ([details](docs/source/evidence/abdominal.md)) |
 | **Reproducibility** | Re-run of an archived validation scan | Identical counts (SHA-256) and image ([details](docs/source/evidence/reproduction.md)) |
+
+**Phantom inputs.** The activity map, geometry and CT-derived attenuation map for both validation phantoms are
+attached to the [v0.2.0 release](https://github.com/SaiKiranKumarNalla/cassoulet-sim/releases/tag/v0.2.0):
+`nema_r8_f1_inputs.tar.gz` (NEMA micro-sphere phantom) and `cube36_dmi5r_inputs.tar.gz` (36-cube phantom, frames F1–F5).
 
 <p align="center"><img src="docs/source/_static/evidence/sim_chain.png" width="100%" alt="Simulation chain: true activity, attenuation map, detected counts, simulated scan, and the measured scan of the same phantom"></p>
 
@@ -106,7 +110,7 @@ with `cassoulet-pet reconstruct --run run --recon osem`). Every part (physics, s
 penalty) can be switched or replaced: [customising a study](docs/source/customize.md).
 More scripts: [examples](examples/README.md).
 
-## Study harness: AI agents run complete studies
+## CASSOULET study harness with sandbox: AI agents run complete studies
 
 You give an AI coding agent a study brief. It works out the settings from the documentation, runs the simulator
 on a GPU and writes a report. The harness then checks its numbers against answers the agent never sees, sends
@@ -137,7 +141,7 @@ voided, and the workspace is now locked at the operating-system level.
 
 [Installation](docs/source/installation.md) · [Customising a study](docs/source/customize.md) ·
 [Physics model](docs/source/data_model.md) · [Scanner models](docs/source/scanners.md) ·
-[Examples](examples/README.md) · [Harness](docs/source/harness.md) · [Credits and licences](docs/source/credits.md)
+[Examples](examples/README.md) · [CASSOULET study harness with sandbox](docs/source/harness.md) · [Credits and licences](docs/source/credits.md)
 
 ## Limits
 

@@ -44,9 +44,6 @@ The [study harness](../harness.md) gave this task to Mistral Large 4 (Vibe CLI, 
 inputs and these docs. It found every setting itself, ran one GPU job and passed all 11 hidden gates: identical
 counts SHA-256, β_eff 2.284504, image difference 2.4 × 10⁻⁷, largest VOI-mean difference 1.6 × 10⁻⁷.
 
-```{figure} ../_static/evidence/reproduction/reproduced.png
-:width: 70%
+![Truth and the reproduced reconstruction at the three layer centres](../_static/evidence/reproduction/reproduced.png)
 
-Truth and the reproduced reconstruction at the three layer centres. The archived run and the agent's run are
-identical to within 2.4 × 10⁻⁷ (table above), so one image stands for both.
-```
+*Truth and the reproduced reconstruction at the three layer centres. The archived run and the agent's run are identical to within 2.4 × 10⁻⁷ (table above), so one image stands for both.*

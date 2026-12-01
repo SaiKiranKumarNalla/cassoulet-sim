@@ -1,11 +1,9 @@
-# Study harness
+# CASSOULET study harness with sandbox
 
 `harness/` runs a simulation study end to end with an autonomous coding agent and grades it without a human in the
 loop. The harness owns the task, the tools, the limits and the verdict; the agent is interchangeable.
 
-```{figure} _static/assets/harness_flow.svg
-:width: 100%
-```
+![harness_flow](_static/assets/harness_flow.svg)
 
 Tasks declare a `tier` and, for demanding tasks, `allowed_agents`. Tier 1 (fixed replication) is open to any
 agent, including free and local models. Tier 3 (CAD modelling of phantom geometry) is restricted to the strongest

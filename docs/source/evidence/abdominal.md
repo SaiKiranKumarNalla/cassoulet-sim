@@ -5,38 +5,27 @@ organ labels and refined musculature. Organ FDG activity was assigned per label,
 lung, nodes; solid, necrotic, spiculated, matted and infiltrative) were inserted. A synthetic CT of the same phantom
 gives the attenuation map. Multi-bed static PET on the DMI 5R model.
 
-```{figure} ../_static/evidence/abdominal/abdominal_coronal.png
-:width: 100%
+![Coronal plane through liver and kidneys (lesion run, radiological orientation): assigned truth and the three reconstructions on one grey scale.](../_static/evidence/abdominal/abdominal_coronal.png)
 
-Coronal plane through liver and kidneys (lesion run, radiological orientation): assigned truth and the three
-reconstructions on one grey scale.
-```
+*Coronal plane through liver and kidneys (lesion run, radiological orientation): assigned truth and the three reconstructions on one grey scale.*
 
 ## The voxel phantom
 
-```{figure} ../_static/evidence/abdominal/anatomy.png
-:width: 85%
+![Segmented anatomy used as the phantom: organs, vessels, bones and muscle.](../_static/evidence/abdominal/anatomy.png)
 
-Segmented anatomy used as the phantom: organs, vessels, bones and muscle.
-```
+*Segmented anatomy used as the phantom: organs, vessels, bones and muscle.*
 
-```{figure} ../_static/evidence/abdominal/ct_segmentation.png
-:width: 80%
+![Native CT and the organ segmentation at four levels.](../_static/evidence/abdominal/ct_segmentation.png)
 
-Native CT and the organ segmentation at four levels.
-```
+*Native CT and the organ segmentation at four levels.*
 
-```{figure} ../_static/evidence/abdominal/static_pet.png
-:width: 80%
+![Static PET: assigned activity, OSEM and BSREM reconstructions.](../_static/evidence/abdominal/static_pet.png)
 
-Static PET: assigned activity, OSEM and BSREM reconstructions.
-```
+*Static PET: assigned activity, OSEM and BSREM reconstructions.*
 
-```{figure} ../_static/evidence/abdominal/lesion_pet.png
-:width: 75%
+![Lesion-centred PET: truth, OSEM and BSREM for the synthetic lesions.](../_static/evidence/abdominal/lesion_pet.png)
 
-Lesion-centred PET: truth, OSEM and BSREM for the synthetic lesions.
-```
+*Lesion-centred PET: truth, OSEM and BSREM for the synthetic lesions.*
 
 ## Organ recovery (RCmean = reconstructed mean / assigned activity)
 
@@ -64,11 +53,9 @@ Lesion-centred PET: truth, OSEM and BSREM for the synthetic lesions.
 | Node matted 20 mm | 0.63 | 0.65 | 0.54 |
 | Liver infiltrative cluster | 0.39 | 0.25 | 0.21 |
 
-```{figure} ../_static/evidence/abdominal/abdominal_lesions.png
-:width: 75%
+![Lesion RCmean from the table above, by reconstruction](../_static/evidence/abdominal/abdominal_lesions.png)
 
-Lesion RCmean from the table above, by reconstruction. The dashed line is full recovery.
-```
+*Lesion RCmean from the table above, by reconstruction. The dashed line is full recovery.*
 
 **What this shows.** The full chain (segmentation → activity and μ maps → count-conditioned acquisition →
 reconstruction) runs on an anatomical object, and organ means are recovered within 5 % of the assigned activity.
@@ -81,20 +68,14 @@ not noise alone.
 
 ## Result images
 
-```{figure} ../_static/evidence/abdominal/coronal_mip.png
-:width: 90%
+![Coronal maximum-intensity projection: assigned activity, OSEM and BSREM.](../_static/evidence/abdominal/coronal_mip.png)
 
-Coronal maximum-intensity projection: assigned activity, OSEM and BSREM.
-```
+*Coronal maximum-intensity projection: assigned activity, OSEM and BSREM.*
 
-```{figure} ../_static/evidence/abdominal/pet_ct_fusion.png
-:width: 70%
+![Simulated PET fused on the simulated CT.](../_static/evidence/abdominal/pet_ct_fusion.png)
 
-Simulated PET fused on the simulated CT.
-```
+*Simulated PET fused on the simulated CT.*
 
-```{figure} ../_static/evidence/abdominal/organ_metrics.png
-:width: 85%
+![Whole-VOI organ metrics, OSEM vs BSREM β 250.](../_static/evidence/abdominal/organ_metrics.png)
 
-Whole-VOI organ metrics, OSEM vs BSREM β 250.
-```
+*Whole-VOI organ metrics, OSEM vs BSREM β 250.*
