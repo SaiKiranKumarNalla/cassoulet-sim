@@ -78,3 +78,23 @@ Lesion recovery falls with size as partial-volume theory predicts.
 validation. The β values are on the unweighted-prior scale used in October 2026 and are not comparable with the
 validation β of the phantom studies. Kidney COV (about 56 %) reflects the heterogeneous cortex/medulla assignment,
 not noise alone.
+
+## Result images
+
+```{figure} ../_static/evidence/abdominal/coronal_mip.png
+:width: 90%
+
+Coronal maximum-intensity projection: assigned activity, OSEM and BSREM.
+```
+
+```{figure} ../_static/evidence/abdominal/pet_ct_fusion.png
+:width: 70%
+
+Simulated PET fused on the simulated CT.
+```
+
+```{figure} ../_static/evidence/abdominal/organ_metrics.png
+:width: 85%
+
+Whole-VOI organ metrics, OSEM vs BSREM β 250.
+```

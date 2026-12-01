@@ -77,6 +77,12 @@ equivalent at ±10 % by two one-sided tests (unadjusted); the grey band is ±10 
 Porous-background texture: level, spatial COV, noise grain and structure index.
 ```
 
+```{figure} ../_static/evidence/two_facility/per_design_error.png
+:width: 80%
+
+Per-design absolute error of the simulation against each facility, for the 25 cm (DMI) and 32 cm (Omni) scanners.
+```
+
 ## Limitations
 
 - Simulated recovery is slightly lower than measured, and simulated noise in uniform water is lower and

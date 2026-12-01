@@ -39,3 +39,17 @@ sampling, where a single-voxel offset of the VOI changes RC by more than the ban
 (ratio to background or to the known fill), so they do not test absolute calibration.
 
 *Source: `cassoulet_sim/sessions/test_quentin/Study_12frames_v2_2026-10-15/analysis/`.*
+
+## Noise
+
+```{figure} ../_static/evidence/r8/background_noise.png
+:width: 65%
+
+Background coefficient of variation, measured vs CASSOULET (mean ± SD over frames F1–F3), per contrast.
+```
+
+```{figure} ../_static/evidence/r8/nps_planes.png
+:width: 90%
+
+Noise power spectra in three orthogonal planes from background regions, measured vs CASSOULET.
+```
