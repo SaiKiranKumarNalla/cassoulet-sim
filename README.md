@@ -40,7 +40,7 @@ acquisition, reconstructs the image as the clinic would, and measures the error 
 
 | | |
 |---|---|
-| Scanner model | GE Discovery MI 5-ring: 24,480 crystals, 25 cm axial, time-of-flight 385 ps · GE Omni Legend 32 · Siemens Biograph Vision Quadra: 243,200 crystals, 106 cm axial, 228 ps (provisional) |
+| Scanner model | GE Discovery MI 5-ring: 24,480 crystals, 25 cm axial, time-of-flight 385 ps · GE Omni Legend 32: 38,016 crystals, 32 cm axial, modelled without time-of-flight · Siemens Biograph Vision Quadra: 243,200 crystals, 106 cm axial, 228 ps (provisional) |
 | Physics | positron range, photon non-collinearity, depth of interaction, attenuation, scatter, randoms, Poisson noise |
 | Counts | taken from the real acquisition (e.g. 207 million prompts for one validation frame) |
 | Image | 256 × 256 × 89 voxels from 3 million sampled detector pairs |
